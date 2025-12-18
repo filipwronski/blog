@@ -1,0 +1,159 @@
+// Cutmakers Typography Classes
+// Based on styleguide.md
+
+@import './variables';
+@import './mixins';
+
+// ============================================================================
+// HEADING STYLES
+// ============================================================================
+
+.header-1 {
+  font-family: $font-primary;
+  font-weight: $font-weight-regular;
+  font-size: $font-size-header-1;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.title-1 {
+  font-family: $font-serif;
+  font-weight: $font-weight-regular;
+  font-size: $font-size-title-1;
+  line-height: 1;
+
+  @include mobile {
+    font-size: $font-size-title-1-mobile;
+  }
+
+  &--sans-serif {
+    font-family: $font-primary;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.title-2 {
+  font-family: $font-primary;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-title-2;
+  line-height: 1.2;
+
+  @include mobile {
+    font-size: $font-size-title-2-mobile;
+  }
+}
+
+.title-3 {
+  font-family: $font-primary;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-title-3;
+  line-height: 1.5;
+  margin: 0;
+}
+
+// ============================================================================
+// TEXT STYLES
+// ============================================================================
+
+.text-1 {
+  font-family: $font-primary;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-text-1;
+  line-height: 1.5;
+
+  @include mobile {
+    font-size: $font-size-text-1-mobile;
+  }
+}
+
+.text-2 {
+  font-family: $font-primary;
+  font-weight: $font-weight-regular;
+  font-size: $font-size-text-2;
+  line-height: 1.75;
+  letter-spacing: -0.01em;
+
+  @include mobile {
+    font-size: $font-size-text-2-mobile;
+  }
+}
+
+.text-3 {
+  font-family: $font-primary;
+  font-weight: $font-weight-regular;
+  font-size: $font-size-text-3;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+// ============================================================================
+// SPECIAL TYPOGRAPHY
+// ============================================================================
+
+// Footer Social Links
+.footer-social-link {
+  font-family: $font-serif;
+  font-size: $font-size-footer-social;
+  font-weight: $font-weight-regular;
+  line-height: 1.5;
+  color: $dark-01;
+  margin-bottom: 1.5rem;
+}
+
+// Breadcrumbs
+.breadcrumbs-text {
+  font-size: $font-size-breadcrumb;
+  font-weight: 500;
+  color: $black;
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+  opacity: $opacity-secondary-text;
+}
+
+// ============================================================================
+// UTILITY CLASSES
+// ============================================================================
+
+.text-uppercase {
+  text-transform: uppercase;
+}
+
+.text-lowercase {
+  text-transform: lowercase;
+}
+
+.text-capitalize {
+  text-transform: capitalize;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.font-serif {
+  font-family: $font-serif;
+}
+
+.font-sans {
+  font-family: $font-primary;
+}
+
+.font-weight-regular {
+  font-weight: $font-weight-regular;
+}
+
+.font-weight-semibold {
+  font-weight: $font-weight-semibold;
+}
+
+.font-weight-extrabold {
+  font-weight: $font-weight-extrabold;
+}

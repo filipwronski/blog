@@ -1,18 +1,54 @@
 <template>
-  <div class="container">
-    <article v-if="post" class="article">
-      <header class="article-header">
-        <h1>{{ post.title }}</h1>
-        <div class="meta">
-          <time>{{ formatDate(post.date) }}</time>
-        </div>
-      </header>
+  <div class="blog-post">
+    <article v-if="post">
+      <!-- Breadcrumbs -->
+      <AppContainer>
+        <NavBreadcrumbs
+          :items="breadcrumbItems"
+          class="breadcrumbs"
+        />
+      </AppContainer>
 
-      <ContentRenderer :value="post" class="article-content" />
+      <!-- Hero Header -->
+      <AppSection spacing="large">
+        <AppContainer>
+          <header class="post-header">
+            <TypoHeading :level="1" variant="title-1" sans-serif>
+              {{ post.title }}
+            </TypoHeading>
 
-      <footer class="article-footer">
-        <NuxtLink to="/" class="back-link">← Powrót do strony głównej</NuxtLink>
-      </footer>
+            <div class="post-meta">
+              <TypoText variant="text-3" as="span" class="post-date">
+                {{ formatDate(post.date) }}
+              </TypoText>
+            </div>
+
+            <TypoText v-if="post.description" variant="text-1" class="post-description">
+              {{ post.description }}
+            </TypoText>
+          </header>
+        </AppContainer>
+      </AppSection>
+
+      <!-- Content -->
+      <AppSection>
+        <AppContainer>
+          <div class="post-content">
+            <ContentRenderer :value="post" />
+          </div>
+        </AppContainer>
+      </AppSection>
+
+      <!-- Footer Navigation -->
+      <AppSection spacing="large">
+        <AppContainer>
+          <footer class="post-footer">
+            <UiButton variant="outline" to="/blog">
+              ← Wszystkie wpisy
+            </UiButton>
+          </footer>
+        </AppContainer>
+      </AppSection>
     </article>
   </div>
 </template>
@@ -32,6 +68,12 @@ useHead({
   meta: [{ name: 'description', content: post.value.description }],
 })
 
+const breadcrumbItems = computed(() => [
+  { label: 'Home', path: '/' },
+  { label: 'Blog', path: '/blog' },
+  { label: post.value?.title || '' }
+])
+
 const formatDate = (date: string) => {
   return new Date(date).toLocaleDateString('pl-PL', {
     year: 'numeric',
@@ -41,140 +83,109 @@ const formatDate = (date: string) => {
 }
 </script>
 
-<style scoped>
-.container {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 2rem;
+<style scoped lang="scss">
+.blog-post {
+  background: $cream-01;
   min-height: 100vh;
-}
+  padding-top: $spacing-page-top-desktop;
 
-.article {
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
-}
-
-.article-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  padding: 3rem 2rem;
-}
-
-.article-header h1 {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
-  line-height: 1.2;
-}
-
-.meta {
-  opacity: 0.9;
-  font-size: 0.95rem;
-}
-
-.article-content {
-  padding: 2rem;
-}
-
-.article-footer {
-  padding: 2rem;
-  border-top: 1px solid #e2e8f0;
-}
-
-.back-link {
-  display: inline-block;
-  color: #667eea;
-  text-decoration: none;
-  font-weight: 500;
-  transition: color 0.2s;
-}
-
-.back-link:hover {
-  color: #764ba2;
-}
-
-@media (max-width: 768px) {
-  .container {
-    padding: 1rem;
-  }
-
-  .article-header h1 {
-    font-size: 1.75rem;
-  }
-
-  .article-content {
-    padding: 1.5rem;
+  @include mobile {
+    padding-top: $spacing-page-top-mobile;
   }
 }
-</style>
 
-<style>
-/* Global styles for content */
-.article-content h2 {
-  font-size: 1.75rem;
-  margin-top: 2rem;
-  margin-bottom: 1rem;
-  color: #2d3748;
+.breadcrumbs {
+  margin-bottom: 2rem;
+
+  @include mobile {
+    margin-bottom: 1.5rem;
+  }
 }
 
-.article-content h3 {
-  font-size: 1.5rem;
-  margin-top: 1.5rem;
-  margin-bottom: 0.75rem;
-  color: #2d3748;
+.post-header {
+  text-align: center;
+
+  h1 {
+    margin-bottom: 1.5rem;
+
+    @include mobile {
+      margin-bottom: 1rem;
+    }
+  }
 }
 
-.article-content p {
-  margin-bottom: 1rem;
-  line-height: 1.8;
-  color: #4a5568;
+.post-meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+
+  @include mobile {
+    margin-bottom: 1.5rem;
+  }
 }
 
-.article-content a {
-  color: #667eea;
-  text-decoration: underline;
+.post-date {
+  color: $dark-02;
+  opacity: $opacity-secondary-text;
 }
 
-.article-content code {
-  background: #f7fafc;
-  padding: 0.2rem 0.4rem;
-  border-radius: 4px;
-  font-size: 0.9em;
-  font-family: 'Courier New', monospace;
+.post-description {
+  color: $dark-02;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
 }
 
-.article-content pre {
-  background: #2d3748;
-  color: #fff;
-  padding: 1.5rem;
-  border-radius: 8px;
-  overflow-x: auto;
-  margin: 1.5rem 0;
+.post-content {
+  // Clean, minimal content styles
+  // All typography is handled by Prose components
+
+  :deep(h2) {
+    margin-top: 3rem;
+    margin-bottom: 1.5rem;
+
+    @include mobile {
+      margin-top: 2.5rem;
+      margin-bottom: 1.25rem;
+    }
+  }
+
+  :deep(h3) {
+    margin-top: 2.5rem;
+    margin-bottom: 1.25rem;
+
+    @include mobile {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+  }
+
+  :deep(ul),
+  :deep(ol) {
+    margin-bottom: 1.5rem;
+  }
+
+  :deep(blockquote) {
+    margin: 2.5rem 0;
+
+    @include mobile {
+      margin: 2rem 0;
+    }
+  }
 }
 
-.article-content pre code {
-  background: none;
-  padding: 0;
-  color: inherit;
-}
+.post-footer {
+  display: flex;
+  justify-content: center;
+  padding-top: 3rem;
+  margin-top: 3rem;
+  border-top: 1px solid $light-01;
 
-.article-content ul,
-.article-content ol {
-  margin-left: 2rem;
-  margin-bottom: 1rem;
-}
-
-.article-content li {
-  margin-bottom: 0.5rem;
-  line-height: 1.8;
-}
-
-.article-content blockquote {
-  border-left: 4px solid #667eea;
-  padding-left: 1rem;
-  margin: 1.5rem 0;
-  color: #718096;
-  font-style: italic;
+  @include mobile {
+    padding-top: 2rem;
+    margin-top: 2rem;
+  }
 }
 </style>

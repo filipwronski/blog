@@ -1,0 +1,189 @@
+// Cutmakers Design Tokens
+// Based on styleguide.md
+
+// ============================================================================
+// COLORS
+// ============================================================================
+
+// Primary colors
+$dark-01: #333333;
+$dark-02: #666666;
+$green-01: #204420;
+$green-02: #283B27;
+$cream-01: #F7F6F2;
+$cream-01-transparent: rgba(247, 246, 242, 0);
+$light-01: #EAE9E6;
+$white: #ffffff;
+$black: #000000;
+
+// ============================================================================
+// TYPOGRAPHY
+// ============================================================================
+
+// Font Families
+$font-primary: 'Rethink Sans', sans-serif;
+$font-serif: 'Castoro', serif;
+
+// Font Weights
+$font-weight-regular: 400;
+$font-weight-semibold: 600;
+$font-weight-extrabold: 800;
+
+// Font Sizes - Desktop
+$font-size-title-1: 5rem;
+$font-size-title-2: 4rem;
+$font-size-title-3: 1.75rem;
+$font-size-text-1: 2.5rem;
+$font-size-text-2: 1.25rem;
+$font-size-text-3: 1rem;
+$font-size-header-1: 1rem;
+$font-size-footer-social: 1.5rem;
+$font-size-breadcrumb: 14px;
+
+// Font Sizes - Mobile
+$font-size-title-1-mobile: 2.5rem;
+$font-size-title-2-mobile: 3rem;
+$font-size-text-1-mobile: 1.5rem;
+$font-size-text-2-mobile: 1rem;
+
+// ============================================================================
+// SPACING
+// ============================================================================
+
+// Section spacing
+$spacing-section-desktop: 8rem 0;
+$spacing-section-mobile: 3rem 0;
+
+// Page spacing
+$spacing-page-top-desktop: 5rem;
+$spacing-page-top-mobile: 4rem;
+$spacing-page-title-bottom: 3rem;
+
+// Jumbo spacing
+$spacing-jumbo-top-desktop: 10rem;
+$spacing-jumbo-top-mobile: 6.75rem;
+
+// Container
+$spacing-container-padding: 0 1rem;
+
+// Footer
+$spacing-footer-bottom: 45px;
+
+// About
+$spacing-about-desktop: 100px auto;
+$spacing-about-mobile: 3rem 0;
+
+// Book visit
+$spacing-book-visit: 40px 0;
+
+// ============================================================================
+// LAYOUT
+// ============================================================================
+
+// Container
+$container-max-width: 1200px;
+
+// Grid gaps
+$gap-button-icon: 0.625rem;
+$gap-jumbo-buttons: 1rem;
+$gap-service-list: 3rem;
+$gap-book-visit-buttons: 1rem;
+$gap-footer-mobile: 2rem;
+$gap-menu-mobile: 1.5rem;
+
+// ============================================================================
+// BREAKPOINTS
+// ============================================================================
+
+$mobile-max: 768px;
+$tablet-min: 769px;
+$tablet-max: 1024px;
+$desktop-min: 1025px;
+
+// Custom breakpoints
+$breakpoint-book-visit: 1000px;
+$breakpoint-service-arrows: 1600px;
+
+// ============================================================================
+// BORDER RADIUS
+// ============================================================================
+
+$border-radius-button: 0.5rem;
+$border-radius-image: 0.75rem;
+$border-radius-swipe-hint: 12px;
+$border-radius-circle: 50%;
+
+// ============================================================================
+// TRANSITIONS
+// ============================================================================
+
+$transition-default: all 0.3s ease;
+$transition-link: all 0.3s;
+$transition-service-card: 0.3s all;
+
+// ============================================================================
+// Z-INDEX HIERARCHY
+// ============================================================================
+
+$z-index-header: 200;
+$z-index-menu: 20;
+$z-index-swipe-hint: 10;
+$z-index-service-arrows: 1;
+$z-index-header-menu-mobile: -1;
+
+// ============================================================================
+// DIMENSIONS
+// ============================================================================
+
+// Logo
+$logo-width-desktop: 216px;
+$logo-height-desktop: 24px;
+$logo-width-mobile: 144px;
+$logo-height-mobile: 16px;
+
+// Icons
+$icon-hamburger-size: 24px;
+$icon-arrow-size: 48px;
+
+// Service cards
+$service-card-width-desktop: 360px;
+$service-card-width-mobile: 90vw;
+
+// Buttons
+$button-height: 3rem;
+$button-height-mobile-header: 2.5rem;
+$button-padding: 0.75rem 1.5rem;
+
+// Footer
+$footer-min-height: 17rem;
+
+// Header
+$header-padding-mobile: 0.75rem 0;
+
+// Mobile menu
+$menu-mobile-height: calc(100vh - 60px);
+$menu-mobile-font-size: 20px;
+
+// Menu items
+$menu-item-padding-left: 30px;
+
+// ============================================================================
+// OPACITY
+// ============================================================================
+
+$opacity-secondary-text: 0.7;
+$opacity-hover: 0.6;
+
+// ============================================================================
+// SHADOWS
+// ============================================================================
+
+$shadow-breadcrumbs: 0px -9px 28px -28px rgb(0, 0, 0);
+$shadow-swipe-hint: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+// ============================================================================
+// GRADIENTS
+// ============================================================================
+
+// Service list edge fade-out
+$gradient-fade-right: linear-gradient(to left, $cream-01 0%, $cream-01-transparent 100%);

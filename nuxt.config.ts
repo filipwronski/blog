@@ -3,6 +3,14 @@ export default defineNuxtConfig({
   modules: ['@nuxt/content', '@nuxt/image', '@nuxtjs/fontaine'],
   devtools: { enabled: true },
 
+  // Components auto-import configuration
+  components: [
+    {
+      path: '~/components',
+      pathPrefix: false,
+    },
+  ],
+
   // SEO optimization
   app: {
     head: {
@@ -44,7 +52,20 @@ export default defineNuxtConfig({
     },
   },
 
+  // Global CSS
+  css: ['@/assets/styles/global.scss'],
+
   vite: {
+    css: {
+      preprocessorOptions: {
+        scss: {
+          additionalData: `
+            @import "@/assets/styles/_variables.scss";
+            @import "@/assets/styles/_mixins.scss";
+          `,
+        },
+      },
+    },
     build: {
       cssCodeSplit: true,
     },

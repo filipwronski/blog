@@ -1,0 +1,192 @@
+// Cutmakers Responsive Mixins
+// Based on styleguide.md
+
+@import './variables';
+
+// ============================================================================
+// BREAKPOINT MIXINS
+// ============================================================================
+
+@mixin mobile {
+  @media only screen and (max-width: $mobile-max) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media only screen and (min-width: $tablet-min) and (max-width: $tablet-max) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media only screen and (min-width: $desktop-min) {
+    @content;
+  }
+}
+
+@mixin tablet-up {
+  @media only screen and (min-width: $tablet-min) {
+    @content;
+  }
+}
+
+@mixin mobile-down {
+  @media only screen and (max-width: $mobile-max) {
+    @content;
+  }
+}
+
+// Custom breakpoints
+@mixin book-visit-mobile {
+  @media only screen and (max-width: $breakpoint-book-visit) {
+    @content;
+  }
+}
+
+@mixin service-arrows-compact {
+  @media screen and (max-width: $breakpoint-service-arrows) {
+    @content;
+  }
+}
+
+// ============================================================================
+// LAYOUT MIXINS
+// ============================================================================
+
+@mixin container {
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: $spacing-container-padding;
+}
+
+@mixin section-spacing {
+  margin: $spacing-section-desktop;
+
+  @include mobile {
+    margin: $spacing-section-mobile;
+  }
+}
+
+// ============================================================================
+// COMPONENT MIXINS
+// ============================================================================
+
+@mixin button-base {
+  height: $button-height;
+  padding: $button-padding;
+  border-radius: $border-radius-button;
+  font-weight: $font-weight-semibold;
+  font-family: $font-primary;
+  line-height: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: $transition-default;
+  text-decoration: none;
+  border: none;
+  font-size: inherit;
+}
+
+@mixin button-full {
+  @include button-base;
+  background: $green-01;
+  color: $white;
+  gap: $gap-button-icon;
+
+  &:hover:not(:disabled) {
+    background: $green-02;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  @include mobile {
+    max-height: $button-height-mobile-header;
+  }
+}
+
+@mixin button-outline {
+  @include button-base;
+  background: transparent;
+  color: $dark-01;
+  border: 1px solid $green-02;
+
+  &:hover:not(:disabled) {
+    background: rgba($green-02, 0.1);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// ============================================================================
+// TYPOGRAPHY MIXINS
+// ============================================================================
+
+@mixin text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin text-clamp($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// ============================================================================
+// UTILITY MIXINS
+// ============================================================================
+
+@mixin reset-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@mixin clearfix {
+  &::after {
+    content: '';
+    display: table;
+    clear: both;
+  }
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// ============================================================================
+// POSITIONING MIXINS
+// ============================================================================
+
+@mixin center-absolute {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@mixin fill-absolute {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}

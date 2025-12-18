@@ -1,0 +1,63 @@
+// Cutmakers Global Styles
+// Main entry point for all styles
+
+// Import design tokens and utilities
+@import './variables';
+@import './mixins';
+
+// Import base styles
+@import './reset';
+@import './typography';
+
+// Import blog-specific styles
+@import './blog';
+
+// ============================================================================
+// GLOBAL BODY STYLES
+// ============================================================================
+
+body {
+  margin: 0;
+  font-family: $font-primary;
+  line-height: 1.6;
+  color: $dark-01;
+  background-color: $cream-01;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// ============================================================================
+// GLOBAL LAYOUT UTILITIES
+// ============================================================================
+
+.container {
+  @include container;
+}
+
+.section-wrapper {
+  @include section-spacing;
+}
+
+// ============================================================================
+// GLOBAL ACCESSIBILITY
+// ============================================================================
+
+// Skip to main content link
+.skip-to-main {
+  @include visually-hidden;
+
+  &:focus {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 9999;
+    padding: 0.5rem 1rem;
+    background: $green-01;
+    color: $white;
+    text-decoration: none;
+    border-radius: $border-radius-button;
+    clip: auto;
+    width: auto;
+    height: auto;
+  }
+}

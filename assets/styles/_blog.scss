@@ -1,0 +1,164 @@
+// ============================================================================
+// Blog-specific styles - Apple-inspired minimal design
+// ============================================================================
+
+// Content Card overrides for blog
+.content-card {
+  // More subtle, Apple-like shadow
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba($dark-01, 0.08);
+
+  &--clickable:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  &__content {
+    padding: 2rem;
+
+    @include mobile {
+      padding: 1.5rem;
+    }
+  }
+
+  &__title {
+    font-size: 1.5rem;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+    color: $dark-01;
+    font-weight: $font-weight-semibold;
+
+    @include mobile {
+      font-size: 1.25rem;
+    }
+  }
+
+  &__description {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: $dark-02;
+  }
+
+  &__meta {
+    font-size: 0.875rem;
+    color: $dark-02;
+    opacity: 0.8;
+    letter-spacing: 0.01em;
+  }
+}
+
+// Apple-inspired spacing and rhythm
+.blog-content-spacing {
+  // Generous whitespace
+  h1, h2, h3, h4, h5, h6 {
+    margin-top: 2.5em;
+    margin-bottom: 0.75em;
+    font-weight: $font-weight-semibold;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  h1:first-child,
+  h2:first-child,
+  h3:first-child {
+    margin-top: 0;
+  }
+
+  p {
+    margin-bottom: 1.5em;
+    line-height: 1.7;
+  }
+
+  // Apple-like link styling
+  a {
+    color: $green-01;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+
+  // Clean list styling
+  ul, ol {
+    margin-bottom: 1.5em;
+    padding-left: 1.5em;
+
+    li {
+      margin-bottom: 0.5em;
+      line-height: 1.7;
+    }
+  }
+
+  // Minimal blockquote
+  blockquote {
+    margin: 2em 0;
+    padding-left: 1.5em;
+    border-left: 3px solid $light-01;
+    font-style: normal;
+    color: $dark-02;
+  }
+
+  // Clean code blocks
+  code {
+    font-family: 'SF Mono', 'Menlo', 'Monaco', 'Courier New', monospace;
+    font-size: 0.9em;
+  }
+
+  pre {
+    margin: 2em 0;
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+
+  // Images
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+    margin: 2em 0;
+  }
+
+  // Horizontal rule
+  hr {
+    border: none;
+    border-top: 1px solid $light-01;
+    margin: 3em 0;
+  }
+}
+
+// Apple-inspired page transitions
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+// Apple-like focus states
+*:focus-visible {
+  outline: 2px solid $green-01;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+// Smooth scrolling
+html {
+  scroll-behavior: smooth;
+}
+
+// Selection color
+::selection {
+  background-color: rgba($green-01, 0.2);
+  color: $dark-01;
+}
