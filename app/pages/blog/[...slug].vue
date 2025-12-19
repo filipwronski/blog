@@ -46,17 +46,16 @@
       </NavLink>
     </AppMobileMenu>
 
-    <!-- Breadcrumbs -->
-    <AppContainer max-width="1400px">
-      <NavBreadcrumbs
-        :items="breadcrumbItems"
-        show-home
-        separator="/"
-      />
-    </AppContainer>
-
     <!-- Main Content with Sidebar -->
     <AppSection spacing="large">
+      <AppContainer max-width="1400px">
+        <!-- Breadcrumbs -->
+        <NavBreadcrumbs
+          :items="breadcrumbItems"
+          show-home
+          separator="/"
+        />
+      </AppContainer>
       <AppContainer max-width="1400px">
         <div class="article-layout">
           <!-- Main Article Content -->
@@ -152,7 +151,6 @@
                       v-for="child in link.children"
                       :key="child.id"
                     >
-                      
                       <a :href="`#${child.id}`">{{ child.text }}</a>
                     </li>
                   </ul>
@@ -536,7 +534,7 @@ const breadcrumbItems = computed(() => {
   ]
 
   if (page.value?.category) {
-    items.push({ label: page.value.category, path: `/blog?category=${page.value.category}` })
+    items.push({ label: page.value.category, path: `/blog/category/${slugify(page.value.category)}` })
   }
 
   items.push({ label: page.value?.title || 'Article' })
@@ -585,13 +583,35 @@ const shareOnFacebook = () => {
   window.open(url, '_blank')
 }
 
-// SEO
-useHead({
+// SEO - Meta tags and Open Graph
+const config = useRuntimeConfig()
+const baseUrl = config.public.siteUrl
+const canonicalUrl = `${baseUrl}${route.path}`
+
+useSEO({
   title: page.value?.title ? `${page.value.title} - FW Blog` : 'FW Blog',
-  meta: [
-    { name: 'description', content: page.value?.description || '' },
-  ],
+  description: page.value?.description || '',
+  image: page.value?.image,
+  type: 'article',
+  author: page.value?.author,
+  publishedTime: page.value?.date,
+  modifiedTime: page.value?.updatedAt,
+  section: page.value?.category,
+  tags: page.value?.tags,
 })
+
+// Article Schema for SEO
+if (page.value) {
+  useArticleSchema({
+    title: page.value.title || '',
+    description: page.value.description || '',
+    image: page.value.image,
+    author: page.value.author,
+    datePublished: page.value.date,
+    dateModified: page.value.updatedAt,
+    url: canonicalUrl,
+  })
+}
 </script>
 
 <style scoped lang="scss">

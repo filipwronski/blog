@@ -46,17 +46,17 @@
       </NavLink>
     </AppMobileMenu>
 
-    <!-- Breadcrumbs -->
-    <AppContainer max-width="1400px">
-      <NavBreadcrumbs
-        :items="breadcrumbItems"
-        show-home
-        separator="/"
-      />
-    </AppContainer>
 
     <!-- Main Content with Sidebar -->
     <AppSection spacing="large">
+      <AppContainer max-width="1400px">
+        <!-- Breadcrumbs -->
+        <NavBreadcrumbs
+          :items="breadcrumbItems"
+          show-home
+          separator="/"
+        />
+      </AppContainer>
       <AppContainer max-width="1400px">
         <div class="article-layout">
           <!-- Main Content -->
@@ -430,18 +430,12 @@ function formatDateShort(date: string) {
 }
 
 // SEO
-useHead({
-  title: computed(() => `Tag: ${tagName.value} - Blog FW`),
-  meta: [
-    {
-      name: 'description',
-      content: computed(
-        () =>
-          `Wszystkie artykuły oznaczone tagiem ${tagName.value}. ` +
-          `${tagPostCount.value} ${tagPostCount.value === 1 ? 'artykuł' : 'artykuły'}.`,
-      ),
-    },
-  ],
+watchEffect(() => {
+  useSEO({
+    title: `Tag: ${tagName.value} - Blog FW`,
+    description: `Wszystkie artykuły oznaczone tagiem ${tagName.value}. ${tagPostCount.value} ${tagPostCount.value === 1 ? 'artykuł' : 'artykuły'}.`,
+    type: 'website',
+  })
 })
 
 // Breadcrumbs

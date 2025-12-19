@@ -46,21 +46,21 @@
       </NavLink>
     </AppMobileMenu>
 
-    <!-- Breadcrumbs -->
-    <AppContainer max-width="1400px">
-      <NavBreadcrumbs
-        :items="[
-          { label: 'Home', path: '/' },
-          { label: 'Landing Pages', path: '/category/landing-pages' },
-          { label: '18 Best Blog Designs You Need To See In 2025' },
-        ]"
-        show-home
-        separator="/"
-      />
-    </AppContainer>
-
     <!-- Main Content with Sidebar -->
     <AppSection spacing="large">
+      <!-- Breadcrumbs -->
+      <AppContainer max-width="1400px">
+        <NavBreadcrumbs
+          :items="[
+            { label: 'Home', path: '/' },
+            { label: 'Landing Pages', path: '/category/landing-pages' },
+            { label: '18 Best Blog Designs You Need To See In 2025' },
+          ]"
+          show-home
+          separator="/"
+        />
+      </AppContainer>
+
       <AppContainer max-width="1400px">
         <div class="article-layout">
           <!-- Main Article Content -->

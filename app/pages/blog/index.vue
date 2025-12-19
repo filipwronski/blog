@@ -46,17 +46,17 @@
       </NavLink>
     </AppMobileMenu>
 
-    <!-- Breadcrumbs -->
-    <AppContainer max-width="1400px">
-      <NavBreadcrumbs
-        :items="breadcrumbItems"
-        show-home
-        separator="/"
-      />
-    </AppContainer>
-
     <!-- Main Content with Sidebar -->
     <AppSection spacing="large">
+      <!-- Breadcrumbs -->
+      <AppContainer max-width="1400px">
+        <NavBreadcrumbs
+          :items="breadcrumbItems"
+          show-home
+          separator="/"
+        />
+      </AppContainer>
+
       <AppContainer max-width="1400px">
         <div class="article-layout">
           <!-- Main Content -->
@@ -401,14 +401,10 @@ function formatDateShort(date: string) {
 }
 
 // SEO
-useHead({
+useSEO({
   title: 'Blog - Wszystkie wpisy',
-  meta: [
-    {
-      name: 'description',
-      content: 'Pełna lista wszystkich artykułów blogowych o programowaniu, designie i wydajności.',
-    },
-  ],
+  description: 'Pełna lista wszystkich artykułów blogowych o programowaniu, designie i wydajności.',
+  type: 'website',
 })
 
 // Breadcrumbs

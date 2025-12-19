@@ -20,7 +20,9 @@ export default defineNuxtConfig({
       htmlAttrs: {
         lang: 'pl',
       },
-      meta: [{ name: 'robots', content: 'noindex, nofollow' }],
+      meta: [
+        { name: 'robots', content: 'index, follow' },
+      ],
     },
   },
 
@@ -41,6 +43,13 @@ export default defineNuxtConfig({
     },
   },
 
+  // Runtime configuration for SEO
+  runtimeConfig: {
+    public: {
+      siteUrl: 'http://localhost:3000',
+    },
+  },
+
   // Określamy katalog źródłowy dla całej aplikacji
   srcDir: 'app/',
 
@@ -56,6 +65,13 @@ export default defineNuxtConfig({
     compressPublicAssets: true,
     prerender: {
       autoSubfolderIndex: false,
+      routes: [
+        '/',
+        '/blog',
+        '/blog/category/design',
+        '/blog/category/programming',
+        '/blog/category/performance',
+      ],
     },
   },
 

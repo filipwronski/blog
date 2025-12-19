@@ -1,263 +1,241 @@
-<script setup lang="ts">
-/**
- * Fixed header component with Cutmakers styling
- * Grid: 250px 1fr (desktop), 1fr 105px 48px (mobile)
- * Logo: 216×24px (desktop), 144×16px (mobile)
- *
- * @component AppHeader
- * @example
- * <AppHeader logo-src="/logo.svg" logo-alt="Site Logo">
- *   <template #nav>
- *     <NavMenu />
- *   </template>
- * </AppHeader>
- */
-
-interface AppHeaderProps {
-  /**
-   * Logo image source
-   * @default '/logo.svg'
-   */
-  logoSrc?: string
-
-  /**
-   * Logo alt text
-   * @default 'Logo'
-   */
-  logoAlt?: string
-
-  /**
-   * Logo link destination
-   * @default '/'
-   */
-  logoTo?: string
-
-  /**
-   * Maximum width of the header container
-   * @default '1200px'
-   */
-  maxWidth?: string
-
-  /**
-   * Custom CSS class
-   */
-  class?: string
-}
-
-const props = withDefaults(defineProps<AppHeaderProps>(), {
-  logoSrc: '/logo.svg',
-  logoAlt: 'Logo',
-  logoTo: '/',
-  maxWidth: '1200px',
-})
-
-// Mobile menu state
-const isMobileMenuOpen = ref(false)
-
-const toggleMobileMenu = () => {
-  isMobileMenuOpen.value = !isMobileMenuOpen.value
-}
-
-const closeMobileMenu = () => {
-  isMobileMenuOpen.value = false
-}
-
-// Close menu when route changes
-const route = useRoute()
-watch(
-  () => route.path,
-  () => {
-    closeMobileMenu()
-  },
-)
-
-const computedClasses = computed(() => {
-  const classes: string[] = ['app-header']
-
-  if (props.class) {
-    classes.push(props.class)
-  }
-
-  return classes.join(' ')
-})
-</script>
-
 <template>
-  <header :class="computedClasses">
-    <AppContainer
-      :max-width="maxWidth"
-      class="app-header__container"
-    >
-      <AppGrid
-        columns="250px 1fr"
-        mobile-columns="1fr 105px 48px"
-        gap="0"
-        class="app-header__grid"
-      >
-        <!-- Logo -->
-        <a
-          :href="logoTo"
-          class="app-header__logo-link"
-          @click="closeMobileMenu"
+  <header class="header">
+    <AppContainer max-width="1400px">
+      <div class="header__wrapper">
+        <NuxtLink
+          to="/"
+          title="Strona główna"
+          class="header__logo"
+          @click="closeMenu()"
         >
           <img
-            :src="logoSrc"
-            :alt="logoAlt"
-            class="app-header__logo"
+            src="/logo.svg"
+            alt="Logo Cutmakers"
+            class="logo"
+            width="216"
+            height="24"
           >
-        </a>
+        </NuxtLink>
 
-        <!-- Desktop Navigation -->
-        <nav class="app-header__nav app-header__nav--desktop">
-          <slot name="nav" />
-        </nav>
-
-        <!-- Mobile CTA Button -->
-        <div class="app-header__mobile-cta">
-          <slot name="mobile-cta" />
-        </div>
-
-        <!-- Mobile Menu Toggle -->
-        <button
-          class="app-header__mobile-toggle"
-          :aria-label="isMobileMenuOpen ? 'Close menu' : 'Open menu'"
-          :aria-expanded="isMobileMenuOpen"
-          @click="toggleMobileMenu"
+        <NuxtLink
+          class="button-full header__contact"
+          to="/kontakt/"
         >
-          <span class="app-header__hamburger">
-            <span class="app-header__hamburger-line" />
-            <span class="app-header__hamburger-line" />
-            <span class="app-header__hamburger-line" />
-          </span>
-        </button>
-      </AppGrid>
-    </AppContainer>
+          Kontakt
+        </NuxtLink>
 
-    <!-- Mobile Menu -->
-    <AppMobileMenu v-model="isMobileMenuOpen">
-      <template v-if="$slots['mobile-nav']">
-        <slot name="mobile-nav" />
-      </template>
-      <template v-else>
-        <slot name="nav" />
-      </template>
-    </AppMobileMenu>
+        <button
+          class="hamburger"
+          aria-label="Otwórz menu"
+          @click="toggleMenu()"
+        >
+          <img
+            src="~/assets/icons/hamburger.svg"
+            alt="Otwórz menu"
+            width="24"
+            height="24"
+          >
+        </button>
+        <nav
+          class="header__menu"
+          :class="{ active: isMenuOpen }"
+        >
+          <div class="menu">
+            <li
+              @click="closeMenu()"
+            >
+              <NuxtLink
+                class="menu__link"
+                to="/uslugi/"
+              >
+                Usługi
+              </NuxtLink>
+            </li>
+            <li
+              @click="closeMenu()"
+            >
+              <NuxtLink
+                class="menu__link"
+                to="/nasze-prace/"
+              >
+                Nasze prace
+              </NuxtLink>
+            </li>
+            <li
+              @click="closeMenu()"
+            >
+              <NuxtLink
+                class="menu__link"
+                to="/cennik/"
+              >
+                Cennik
+              </NuxtLink>
+            </li>
+            <li
+              @click="closeMenu()"
+            >
+              <NuxtLink
+                class="menu__link"
+                to="/kariera/"
+              >
+                Pracuj z nami
+              </NuxtLink>
+            </li>
+            <li
+              @click="closeMenu()"
+            >
+              <UiButton
+                class="contact-desktop"
+                to="/kontakt/"
+              >
+                Kontakt
+              </UiButton>
+            </li>
+          </div>
+        </nav>
+      </div>
+    </AppContainer>
   </header>
 </template>
 
-<style lang="scss" scoped>
-.app-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: $z-index-header;
-  width: 100%;
-  background: $cream-01;
-  padding: 1.5rem 0;
+<script setup lang="ts">
+const isMenuOpen = ref(false)
 
-  @include mobile {
-    padding: 1rem 0;
+function toggleMenu() {
+  isMenuOpen.value = !isMenuOpen.value
+}
+function closeMenu() {
+  isMenuOpen.value = false
+}
+</script>
+
+  <style lang="scss">
+.hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
   }
+  .menu {
+      display: flex;
+      flex-direction: row;
+      list-style: none;
+      justify-content: flex-end;
+      align-items: center;
+      min-height: 60px;
+      &__link {
+          color: $dark-01;
+      }
+      li {
+          padding-left: 30px;
+      }
+      a {
+          text-decoration: none;
+          transition: all .3s;
+          &:hover {
+              opacity: .6;
+          }
+          &.router-link-active {
+              text-decoration: underline;
 
-  &__container {
-    padding: 0 1rem;
+          }
+      }
   }
+  .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 200;
+      width: 100%;
+      box-sizing: border-box;
+      background-color: $cream-01;
 
-  &__grid {
-    align-items: center;
-  }
+      &__menu {
+          @include mobile {
+              z-index: -1;
+          }
+      }
 
-  &__logo-link {
-    display: flex;
-    align-items: center;
-    transition: opacity 0.3s ease;
+      &__logo {
+          display: flex;
+          width: fit-content;
+      }
 
-    &:hover {
-      opacity: 0.8;
-    }
-  }
+      &__wrapper {
+          display: grid;
+          grid-template-columns: 250px 1fr;
+          align-items: center;
+          justify-content: center;
+          margin: 0 auto;
+      }
 
-  &__logo {
-    width: $logo-width-desktop;
-    height: $logo-height-desktop;
-    object-fit: contain;
-
-    @include mobile {
-      width: $logo-width-mobile;
-      height: $logo-height-mobile;
-    }
-  }
-
-  &__nav {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-
-    &--desktop {
-      @include mobile {
+      &__contact.button-full {
         display: none;
       }
-    }
   }
 
-  &__mobile-cta {
-    display: none;
-
-    @include mobile {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-    }
-  }
-
-  &__mobile-toggle {
-    display: none;
-    background: none;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    width: $icon-hamburger-size;
-    height: $icon-hamburger-size;
-
-    @include mobile {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-  }
-
-  &__hamburger {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    width: $icon-hamburger-size;
-    height: $icon-hamburger-size;
-    justify-content: center;
-  }
-
-  &__hamburger-line {
-    display: block;
-    width: 100%;
-    height: 2px;
-    background: $dark-01;
-    transition: all 0.3s ease;
-  }
-
-  // Hamburger animation when menu is open
-  &__mobile-toggle[aria-expanded='true'] {
-    .app-header__hamburger-line {
-      &:nth-child(1) {
-        transform: translateY(6px) rotate(45deg);
+  @include mobile {
+      .hamburger {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          justify-self: flex-end;
+          padding: 0;
+          svg {
+              width: 24px;
+              height: 24px;
+          }
       }
+      .header {
+          column-gap: 15px;
+          padding: .75rem 0;
 
-      &:nth-child(2) {
-        opacity: 0;
-      }
+          &__wrapper {
+              padding: 0;
+              grid-template-columns: 1fr 105px 48px;
+          }
 
-      &:nth-child(3) {
-        transform: translateY(-6px) rotate(-45deg);
+          &__contact {
+              &.button-full {
+                  display: flex;
+                  max-height: 2.5rem;
+              }
+          }
+          nav {
+              display: none;
+              &.active {
+                  display: block;
+              }
+          }
+          .menu {
+              background: $cream-01;
+              flex-direction: column;
+              height: calc(100vh - 60px);
+              justify-content: center;
+              left: 0;
+              margin: 0;
+              padding: 0;
+              position: fixed;
+              bottom: 0;
+              width: 100%;
+              z-index: 20;
+              gap: 1.5rem;
+          li {
+              padding-left: 0;
+             margin: 10px 0;
+              font-size: 20px;
+          }
+          }
+          .logo {
+              width: 144px;
+              height: 16px;
+              max-width: 13.5rem;
+
+          }
+
+          .contact-desktop {
+              display: none;;
+          }
       }
-    }
   }
-}
-</style>
+  </style>
