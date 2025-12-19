@@ -2,6 +2,9 @@
 // Blog-specific styles - Apple-inspired minimal design
 // ============================================================================
 
+@use './variables' as *;
+@use './mixins' as *;
+
 // Content Card overrides for blog
 .content-card {
   // More subtle, Apple-like shadow

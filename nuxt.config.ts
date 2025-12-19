@@ -1,15 +1,19 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ['@nuxt/content', '@nuxt/image', '@nuxtjs/fontaine'],
   devtools: { enabled: true },
 
-  // Components auto-import configuration
+  // Określamy katalog źródłowy dla całej aplikacji
+  srcDir: 'app/',
+
+  // Components configuration
   components: [
     {
       path: '~/components',
       pathPrefix: false,
     },
   ],
+
+  modules: ['@nuxt/content', '@nuxt/image', '@nuxtjs/fontaine'],
 
   // SEO optimization
   app: {
@@ -60,8 +64,8 @@ export default defineNuxtConfig({
       preprocessorOptions: {
         scss: {
           additionalData: `
-            @import "@/assets/styles/_variables.scss";
-            @import "@/assets/styles/_mixins.scss";
+            @use "@/assets/styles/_variables.scss" as *;
+            @use "@/assets/styles/_mixins.scss" as *;
           `,
         },
       },

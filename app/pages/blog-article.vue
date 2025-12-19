@@ -631,6 +631,9 @@ useHead({
 </script>
 
 <style scoped lang="scss">
+@use "@/assets/styles/_variables.scss" as *;
+@use "@/assets/styles/_mixins.scss" as *;
+
 .blog-article-page {
   background: $cream-01;
   min-height: 100vh;

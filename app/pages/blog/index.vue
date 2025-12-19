@@ -71,6 +71,9 @@ const formatDate = (date: string) => {
 </script>
 
 <style scoped lang="scss">
+@use "@/assets/styles/_variables.scss" as *;
+@use "@/assets/styles/_mixins.scss" as *;
+
 .blog-index {
   background: $cream-01;
   min-height: 100vh;

@@ -92,9 +92,9 @@ const computedClasses = computed(() => {
         class="app-header__grid"
       >
         <!-- Logo -->
-        <NuxtLink :to="logoTo" class="app-header__logo-link" @click="closeMobileMenu">
+        <a :href="logoTo" class="app-header__logo-link" @click="closeMobileMenu">
           <img :src="logoSrc" :alt="logoAlt" class="app-header__logo" />
-        </NuxtLink>
+        </a>
 
         <!-- Desktop Navigation -->
         <nav class="app-header__nav app-header__nav--desktop">
@@ -124,9 +124,12 @@ const computedClasses = computed(() => {
 
     <!-- Mobile Menu -->
     <AppMobileMenu v-model="isMobileMenuOpen">
-      <slot name="mobile-nav">
+      <template v-if="$slots['mobile-nav']">
+        <slot name="mobile-nav" />
+      </template>
+      <template v-else>
         <slot name="nav" />
-      </slot>
+      </template>
     </AppMobileMenu>
   </header>
 </template>

@@ -1,7 +1,7 @@
 // Cutmakers CSS Reset & Base Styles
 // Based on styleguide.md
 
-@import './variables';
+@use './variables' as *;
 
 // ============================================================================
 // BOX SIZING RESET

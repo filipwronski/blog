@@ -1,7 +1,7 @@
 // Cutmakers Responsive Mixins
 // Based on styleguide.md
 
-@import './variables';
+@use './variables' as *;
 
 // ============================================================================
 // BREAKPOINT MIXINS

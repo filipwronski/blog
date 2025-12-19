@@ -58,9 +58,12 @@ const computedClasses = computed(() => {
       >
         <!-- Column 1: Main content -->
         <div class="app-footer__column app-footer__column--1">
-          <slot name="column-1">
+          <template v-if="$slots['column-1']">
+            <slot name="column-1" />
+          </template>
+          <template v-else>
             <slot />
-          </slot>
+          </template>
         </div>
 
         <!-- Column 2: Secondary content (e.g., social links) -->

@@ -1,8 +1,3 @@
-<style lang="scss">
-@import "@/assets/styles/_variables.scss";
-@import "@/assets/styles/_mixins.scss";
-</style>
-
 <template>
   <div class="test-blog-page">
     <!-- Header -->
@@ -694,6 +689,11 @@ const handleBadgeClick = () => {
   console.log('Badge clicked!')
 }
 </script>
+
+<style lang="scss">
+  @use "@/assets/styles/_variables.scss" as *;
+  @use "@/assets/styles/_mixins.scss" as *;
+</style>
 
 <style scoped lang="scss">
 .test-blog-page {

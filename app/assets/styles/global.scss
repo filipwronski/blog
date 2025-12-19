@@ -2,15 +2,15 @@
 // Main entry point for all styles
 
 // Import design tokens and utilities
-@import './variables';
-@import './mixins';
+@use './variables' as *;
+@use './mixins' as *;
 
 // Import base styles
-@import './reset';
-@import './typography';
+@use './reset';
+@use './typography';
 
 // Import blog-specific styles
-@import './blog';
+@use './blog';
 
 // ============================================================================
 // GLOBAL BODY STYLES

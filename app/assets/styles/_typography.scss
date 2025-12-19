@@ -1,8 +1,8 @@
 // Cutmakers Typography Classes
 // Based on styleguide.md
 
-@import './variables';
-@import './mixins';
+@use './variables' as *;
+@use './mixins' as *;
 
 // ============================================================================
 // HEADING STYLES
