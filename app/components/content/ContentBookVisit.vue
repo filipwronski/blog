@@ -73,19 +73,35 @@ const hasButtons = computed(() => {
 <template>
   <section :class="computedClasses">
     <AppContainer>
-      <AppGrid columns="3fr 2fr" mobile-columns="1fr" gap="2rem" class="content-book-visit__grid">
+      <AppGrid
+        columns="3fr 2fr"
+        mobile-columns="1fr"
+        gap="2rem"
+        class="content-book-visit__grid"
+      >
         <!-- Text content -->
         <div class="content-book-visit__content">
-          <TypoHeading :level="2" variant="title-2" class="content-book-visit__title">
+          <TypoHeading
+            :level="2"
+            variant="title-2"
+            class="content-book-visit__title"
+          >
             {{ title }}
           </TypoHeading>
-          <TypoText v-if="description" variant="text-2" class="content-book-visit__description">
+          <TypoText
+            v-if="description"
+            variant="text-2"
+            class="content-book-visit__description"
+          >
             {{ description }}
           </TypoText>
         </div>
 
         <!-- Action buttons -->
-        <div v-if="hasButtons" class="content-book-visit__actions">
+        <div
+          v-if="hasButtons"
+          class="content-book-visit__actions"
+        >
           <UiButton
             v-if="primaryButtonText"
             variant="full"
@@ -105,7 +121,10 @@ const hasButtons = computed(() => {
         </div>
 
         <!-- Custom action slot (overrides button props) -->
-        <div v-if="$slots.actions" class="content-book-visit__actions">
+        <div
+          v-if="$slots.actions"
+          class="content-book-visit__actions"
+        >
           <slot name="actions" />
         </div>
       </AppGrid>

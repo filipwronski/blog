@@ -1,9 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  devtools: { enabled: true },
 
-  // Określamy katalog źródłowy dla całej aplikacji
-  srcDir: 'app/',
+  modules: ['@nuxt/content', '@nuxt/image', '@nuxtjs/fontaine'],
 
   // Components configuration
   components: [
@@ -12,17 +10,7 @@ export default defineNuxtConfig({
       pathPrefix: false,
     },
   ],
-
-  modules: ['@nuxt/content', '@nuxt/image', '@nuxtjs/fontaine'],
-
-  // Fontaine configuration - generates font fallbacks to prevent layout shift
-  // Note: Using Google Fonts, so fontaine will use fallback metrics only
-  fontMetrics: {
-    fonts: [
-      'Rethink Sans',
-      'Castoro',
-    ],
-  },
+  devtools: { enabled: true },
 
   // SEO optimization
   app: {
@@ -35,6 +23,9 @@ export default defineNuxtConfig({
       meta: [{ name: 'robots', content: 'noindex, nofollow' }],
     },
   },
+
+  // Global CSS
+  css: ['@/assets/styles/global.scss'],
 
   // Content module configuration
   content: {
@@ -49,6 +40,9 @@ export default defineNuxtConfig({
       },
     },
   },
+
+  // Określamy katalog źródłowy dla całej aplikacji
+  srcDir: 'app/',
 
   // Performance optimizations
   experimental: {
@@ -65,9 +59,6 @@ export default defineNuxtConfig({
     },
   },
 
-  // Global CSS
-  css: ['@/assets/styles/global.scss'],
-
   vite: {
     css: {
       preprocessorOptions: {
@@ -82,6 +73,15 @@ export default defineNuxtConfig({
     build: {
       cssCodeSplit: true,
     },
+  },
+
+  // Fontaine configuration - generates font fallbacks to prevent layout shift
+  // Note: Using Google Fonts, so fontaine will use fallback metrics only
+  fontMetrics: {
+    fonts: [
+      'Rethink Sans',
+      'Castoro',
+    ],
   },
 
   // Image optimization

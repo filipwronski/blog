@@ -1,5 +1,8 @@
 <template>
-  <TypoText variant="text-2" as="p">
+  <TypoText
+    variant="text-2"
+    as="p"
+  >
     <slot />
   </TypoText>
 </template>

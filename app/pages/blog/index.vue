@@ -12,10 +12,17 @@
     <AppSection spacing="large">
       <AppContainer max-width="900px">
         <header class="page-header">
-          <TypoHeading :level="1" variant="title-1" sans-serif>
+          <TypoHeading
+            :level="1"
+            variant="title-1"
+            sans-serif
+          >
             Blog
           </TypoHeading>
-          <TypoText variant="text-1" class="page-description">
+          <TypoText
+            variant="text-1"
+            class="page-description"
+          >
             Artykuły o programowaniu, technologii i najlepszych praktykach
           </TypoText>
         </header>
@@ -25,7 +32,10 @@
     <!-- Posts List -->
     <AppSection>
       <AppContainer max-width="900px">
-        <div v-if="posts && posts.length > 0" class="posts-grid">
+        <div
+          v-if="posts && posts.length > 0"
+          class="posts-grid"
+        >
           <ContentCard
             v-for="post in posts"
             :key="post._path"
@@ -36,7 +46,10 @@
           />
         </div>
 
-        <div v-else class="no-posts">
+        <div
+          v-else
+          class="no-posts"
+        >
           <TypoText variant="text-2">
             Brak postów do wyświetlenia
           </TypoText>
@@ -54,11 +67,11 @@ useHead({
 
 const breadcrumbItems = [
   { label: 'Home', path: '/' },
-  { label: 'Blog' }
+  { label: 'Blog' },
 ]
 
 const { data: posts } = await useAsyncData('all-posts', () =>
-  queryContent('/blog').sort({ date: -1 }).find()
+  queryContent('/blog').sort({ date: -1 }).find(),
 )
 
 const formatDate = (date: string) => {

@@ -58,7 +58,12 @@ const computedClasses = computed(() => {
     <slot>
       <!-- Default rendering from items prop -->
       <template v-if="items">
-        <NavLink v-for="item in items" :key="item.path" :to="item.path" :external="item.external">
+        <NavLink
+          v-for="item in items"
+          :key="item.path"
+          :to="item.path"
+          :external="item.external"
+        >
           {{ item.label }}
         </NavLink>
       </template>

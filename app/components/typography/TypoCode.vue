@@ -46,7 +46,8 @@ const computedClasses = computed(() => {
 
   if (props.inline) {
     classes.push('typo-code--inline')
-  } else {
+  }
+  else {
     classes.push('typo-code--block')
   }
 
@@ -70,14 +71,23 @@ const codeClasses = computed(() => {
 
 <template>
   <!-- Inline code -->
-  <code v-if="inline" :class="computedClasses">
+  <code
+    v-if="inline"
+    :class="computedClasses"
+  >
     <slot />
   </code>
 
   <!-- Block code -->
-  <div v-else class="typo-code-wrapper">
+  <div
+    v-else
+    class="typo-code-wrapper"
+  >
     <!-- Optional filename header -->
-    <div v-if="filename" class="typo-code__filename">
+    <div
+      v-if="filename"
+      class="typo-code__filename"
+    >
       {{ filename }}
     </div>
 

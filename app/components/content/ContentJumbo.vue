@@ -70,7 +70,10 @@ const computedStyles = computed(() => {
 </script>
 
 <template>
-  <section :class="computedClasses" :style="computedStyles">
+  <section
+    :class="computedClasses"
+    :style="computedStyles"
+  >
     <AppContainer>
       <div class="content-jumbo__content">
         <!-- Main content slot -->
@@ -79,7 +82,10 @@ const computedStyles = computed(() => {
         </div>
 
         <!-- Action buttons slot -->
-        <div v-if="$slots.actions" class="content-jumbo__actions">
+        <div
+          v-if="$slots.actions"
+          class="content-jumbo__actions"
+        >
           <slot name="actions" />
         </div>
       </div>

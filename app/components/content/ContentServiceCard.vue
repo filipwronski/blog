@@ -83,7 +83,12 @@ const wrapperComponent = computed(() => {
 </script>
 
 <template>
-  <component :is="wrapperComponent" :to="to" :class="computedClasses" :style="computedStyles">
+  <component
+    :is="wrapperComponent"
+    :to="to"
+    :class="computedClasses"
+    :style="computedStyles"
+  >
     <!-- Image -->
     <div class="content-service-card__image-wrapper">
       <NuxtImg
@@ -101,7 +106,10 @@ const wrapperComponent = computed(() => {
       <h3 class="content-service-card__title title-3">
         {{ title }}
       </h3>
-      <p v-if="description" class="content-service-card__description text-3">
+      <p
+        v-if="description"
+        class="content-service-card__description text-3"
+      >
         {{ description }}
       </p>
     </div>

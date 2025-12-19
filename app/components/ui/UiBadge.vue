@@ -79,7 +79,10 @@ const handleClick = (event: MouseEvent) => {
 </script>
 
 <template>
-  <span :class="computedClasses" @click="handleClick">
+  <span
+    :class="computedClasses"
+    @click="handleClick"
+  >
     <slot>{{ label }}</slot>
   </span>
 </template>

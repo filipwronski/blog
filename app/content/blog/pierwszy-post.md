@@ -2,11 +2,13 @@
 title: Witaj na moim blogu!
 description: Pierwszy post na blogu - dowiedz się, o czym będę pisał i jakie tematy będziemy poruszać.
 date: 2025-01-15
+category: Programming
+tags: ['Nuxt', 'Vue', 'Web Development', 'Blog']
+author: Filip Wroński
+image: https://placehold.co/1200x600/e8f5e8/2d5f2d?text=Witaj+na+moim+blogu
 ---
 
-# Witaj na moim blogu!
-
-Witam Cię serdecznie na moim nowym blogu! To miejsce, gdzie będę dzielił się swoją wiedzą, doświadczeniami i przemyśleniami na temat:
+Witam Cię serdecznie na moim nowym blogu! To miejsce, gdzie będę dzielił się swoją wiedzą, doświadczeniami i przemyśleniami na temat programowania i technologii webowych.
 
 ## Co znajdziesz na tym blogu?
 

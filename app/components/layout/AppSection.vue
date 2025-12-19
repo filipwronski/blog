@@ -55,7 +55,10 @@ const computedClasses = computed(() => {
 </script>
 
 <template>
-  <component :is="as" :class="computedClasses">
+  <component
+    :is="as"
+    :class="computedClasses"
+  >
     <slot />
   </component>
 </template>

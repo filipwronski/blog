@@ -71,7 +71,11 @@ const computedStyles = computed(() => {
 </script>
 
 <template>
-  <component :is="as" :class="computedClasses" :style="computedStyles">
+  <component
+    :is="as"
+    :class="computedClasses"
+    :style="computedStyles"
+  >
     <slot />
   </component>
 </template>

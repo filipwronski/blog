@@ -68,7 +68,7 @@ watch(
   () => route.path,
   () => {
     closeMobileMenu()
-  }
+  },
 )
 
 const computedClasses = computed(() => {
@@ -84,7 +84,10 @@ const computedClasses = computed(() => {
 
 <template>
   <header :class="computedClasses">
-    <AppContainer :max-width="maxWidth" class="app-header__container">
+    <AppContainer
+      :max-width="maxWidth"
+      class="app-header__container"
+    >
       <AppGrid
         columns="250px 1fr"
         mobile-columns="1fr 105px 48px"
@@ -92,8 +95,16 @@ const computedClasses = computed(() => {
         class="app-header__grid"
       >
         <!-- Logo -->
-        <a :href="logoTo" class="app-header__logo-link" @click="closeMobileMenu">
-          <img :src="logoSrc" :alt="logoAlt" class="app-header__logo" />
+        <a
+          :href="logoTo"
+          class="app-header__logo-link"
+          @click="closeMobileMenu"
+        >
+          <img
+            :src="logoSrc"
+            :alt="logoAlt"
+            class="app-header__logo"
+          >
         </a>
 
         <!-- Desktop Navigation -->
@@ -114,9 +125,9 @@ const computedClasses = computed(() => {
           @click="toggleMobileMenu"
         >
           <span class="app-header__hamburger">
-            <span class="app-header__hamburger-line"></span>
-            <span class="app-header__hamburger-line"></span>
-            <span class="app-header__hamburger-line"></span>
+            <span class="app-header__hamburger-line" />
+            <span class="app-header__hamburger-line" />
+            <span class="app-header__hamburger-line" />
           </span>
         </button>
       </AppGrid>

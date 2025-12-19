@@ -9,14 +9,14 @@
 /**
  * Typography variants from Cutmakers styleguide
  */
-export type TypographyVariant =
-  | 'title-1'
-  | 'title-2'
-  | 'title-3'
-  | 'text-1'
-  | 'text-2'
-  | 'text-3'
-  | 'header-1'
+export type TypographyVariant
+  = | 'title-1'
+    | 'title-2'
+    | 'title-3'
+    | 'text-1'
+    | 'text-2'
+    | 'text-3'
+    | 'header-1'
 
 /**
  * Heading levels (h1-h6)
@@ -70,15 +70,15 @@ export type Breakpoint = 'mobile' | 'tablet' | 'desktop'
 /**
  * Color palette variants from Cutmakers styleguide
  */
-export type ColorVariant =
-  | 'dark-01'
-  | 'dark-02'
-  | 'green-01'
-  | 'green-02'
-  | 'cream-01'
-  | 'light-01'
-  | 'white'
-  | 'black'
+export type ColorVariant
+  = | 'dark-01'
+    | 'dark-02'
+    | 'green-01'
+    | 'green-02'
+    | 'cream-01'
+    | 'light-01'
+    | 'white'
+    | 'black'
 
 // ============================================================================
 // LINK TYPES

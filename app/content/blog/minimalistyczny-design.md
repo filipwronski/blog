@@ -2,10 +2,11 @@
 title: Minimalizm w projektowaniu interfejsów
 description: Jak tworzyć czyste, funkcjonalne interfejsy inspirowane stylem Apple - zasady minimalistycznego designu w praktyce.
 date: 2025-01-16
-tags: ['Design', 'UX', 'Minimalizm']
+category: Design
+tags: ['Design', 'UX', 'Minimalizm', 'Apple']
+author: Filip Wroński
+image: https://placehold.co/1200x600/f8f9fa/333333?text=Minimalistyczny+Design
 ---
-
-# Minimalizm w projektowaniu interfejsów
 
 Minimalizm to nie tylko trend wizualny – to filozofia projektowania, która stawia na prostotę, czytelność i funkcjonalność. Apple od lat udowadnia, że mniej znaczy więcej.
 

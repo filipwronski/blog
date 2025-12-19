@@ -147,27 +147,40 @@ const linkProps = computed(() => {
     @click="handleClick"
   >
     <!-- Left icon slot -->
-    <span v-if="iconLeft || $slots.iconLeft" class="ui-button__icon ui-button__icon--left">
+    <span
+      v-if="iconLeft || $slots.iconLeft"
+      class="ui-button__icon ui-button__icon--left"
+    >
       <slot name="iconLeft">
         {{ iconLeft }}
       </slot>
     </span>
 
     <!-- Main content -->
-    <span v-if="$slots.default" class="ui-button__content">
+    <span
+      v-if="$slots.default"
+      class="ui-button__content"
+    >
       <slot />
     </span>
 
     <!-- Right icon slot -->
-    <span v-if="iconRight || $slots.iconRight" class="ui-button__icon ui-button__icon--right">
+    <span
+      v-if="iconRight || $slots.iconRight"
+      class="ui-button__icon ui-button__icon--right"
+    >
       <slot name="iconRight">
         {{ iconRight }}
       </slot>
     </span>
 
     <!-- Loading spinner -->
-    <span v-if="loading" class="ui-button__loader" aria-hidden="true">
-      <span class="ui-button__spinner"></span>
+    <span
+      v-if="loading"
+      class="ui-button__loader"
+      aria-hidden="true"
+    >
+      <span class="ui-button__spinner" />
     </span>
   </component>
 </template>

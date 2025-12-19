@@ -13,17 +13,29 @@
       <AppSection spacing="large">
         <AppContainer>
           <header class="post-header">
-            <TypoHeading :level="1" variant="title-1" sans-serif>
+            <TypoHeading
+              :level="1"
+              variant="title-1"
+              sans-serif
+            >
               {{ post.title }}
             </TypoHeading>
 
             <div class="post-meta">
-              <TypoText variant="text-3" as="span" class="post-date">
+              <TypoText
+                variant="text-3"
+                as="span"
+                class="post-date"
+              >
                 {{ formatDate(post.date) }}
               </TypoText>
             </div>
 
-            <TypoText v-if="post.description" variant="text-1" class="post-description">
+            <TypoText
+              v-if="post.description"
+              variant="text-1"
+              class="post-description"
+            >
               {{ post.description }}
             </TypoText>
           </header>
@@ -43,7 +55,10 @@
       <AppSection spacing="large">
         <AppContainer>
           <footer class="post-footer">
-            <UiButton variant="outline" to="/blog">
+            <UiButton
+              variant="outline"
+              to="/blog"
+            >
               ← Wszystkie wpisy
             </UiButton>
           </footer>
@@ -56,7 +71,7 @@
 <script setup lang="ts">
 const route = useRoute()
 const { data: post } = await useAsyncData(`blog-${route.params.slug}`, () =>
-  queryContent(`/blog/${route.params.slug}`).findOne()
+  queryContent(`/blog/${route.params.slug}`).findOne(),
 )
 
 if (!post.value) {
@@ -71,7 +86,7 @@ useHead({
 const breadcrumbItems = computed(() => [
   { label: 'Home', path: '/' },
   { label: 'Blog', path: '/blog' },
-  { label: post.value?.title || '' }
+  { label: post.value?.title || '' },
 ])
 
 const formatDate = (date: string) => {

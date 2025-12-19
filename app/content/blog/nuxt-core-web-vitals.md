@@ -2,9 +2,11 @@
 title: Jak zoptymalizować Nuxt 3 pod Core Web Vitals
 description: Praktyczny przewodnik po optymalizacji wydajności aplikacji Nuxt 3 z naciskiem na Core Web Vitals.
 date: 2025-01-16
+category: Performance
+tags: ['Nuxt', 'Performance', 'Core Web Vitals', 'SEO']
+author: Filip Wroński
+image: https://placehold.co/1200x600/f0f4f8/3d5a80?text=Core+Web+Vitals+Nuxt+3
 ---
-
-# Jak zoptymalizować Nuxt 3 pod Core Web Vitals
 
 Core Web Vitals to kluczowe metryki, które Google bierze pod uwagę przy rankingu stron. W tym artykule pokażę, jak zoptymalizować aplikację Nuxt 3, aby osiągnąć doskonałe wyniki.
 

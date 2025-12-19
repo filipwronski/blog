@@ -69,7 +69,7 @@ const computedStyles = computed(() => {
 
 // Default icon sizes from styleguide
 const iconSizes: Record<string, string> = {
-  hamburger: '24px',
+  'hamburger': '24px',
   'arrow-right': '48px',
 }
 
@@ -97,7 +97,13 @@ const defaultSize = computed(() => {
         xmlns="http://www.w3.org/2000/svg"
       >
         <!-- This is a placeholder - in production, would load actual SVG -->
-        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+        <circle
+          cx="12"
+          cy="12"
+          r="10"
+          stroke="currentColor"
+          stroke-width="2"
+        />
       </svg>
     </slot>
   </span>

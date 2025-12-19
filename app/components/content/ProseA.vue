@@ -1,5 +1,8 @@
 <template>
-  <UiLink :to="href" :external="isExternal">
+  <UiLink
+    :to="href"
+    :external="isExternal"
+  >
     <slot />
   </UiLink>
 </template>

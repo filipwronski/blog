@@ -6,7 +6,8 @@
       "Bash(npm run generate:*)",
       "Bash(npm install:*)",
       "Bash(curl:*)",
-      "Bash(mkdir:*)"
+      "Bash(mkdir:*)",
+      "Bash(npm run lint:fix:*)"
     ]
   }
 }

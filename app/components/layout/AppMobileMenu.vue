@@ -36,10 +36,11 @@ watch(
 
     if (isOpen) {
       document.body.style.overflow = 'hidden'
-    } else {
+    }
+    else {
       document.body.style.overflow = ''
     }
-  }
+  },
 )
 
 // Cleanup on unmount
@@ -52,7 +53,11 @@ onUnmounted(() => {
 
 <template>
   <Transition name="mobile-menu">
-    <nav v-show="modelValue" class="app-mobile-menu" aria-label="Mobile navigation">
+    <nav
+      v-show="modelValue"
+      class="app-mobile-menu"
+      aria-label="Mobile navigation"
+    >
       <div class="app-mobile-menu__content">
         <slot />
       </div>

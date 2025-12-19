@@ -1,5 +1,5 @@
 <template>
-  <hr class="prose-hr" />
+  <hr class="prose-hr">
 </template>
 
 <style scoped lang="scss">

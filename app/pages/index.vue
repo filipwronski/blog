@@ -2,20 +2,33 @@
   <div class="container">
     <header class="header">
       <h1>Witaj na moim blogu!</h1>
-      <p class="subtitle">Miejsce, gdzie dzielę się wiedzą i doświadczeniem</p>
+      <p class="subtitle">
+        Miejsce, gdzie dzielę się wiedzą i doświadczeniem
+      </p>
     </header>
 
     <main class="main">
       <section class="hero">
         <h2>📝 Najnowsze wpisy</h2>
-        <div v-if="posts && posts.length > 0" class="posts-grid">
-          <NuxtLink v-for="post in posts" :key="post._path" :to="post._path" class="post-card">
+        <div
+          v-if="posts && posts.length > 0"
+          class="posts-grid"
+        >
+          <NuxtLink
+            v-for="post in posts"
+            :key="post._path"
+            :to="post._path"
+            class="post-card"
+          >
             <h3>{{ post.title }}</h3>
             <p class="post-description">{{ post.description }}</p>
             <time class="post-date">{{ formatDate(post.date) }}</time>
           </NuxtLink>
         </div>
-        <div v-else class="no-posts">
+        <div
+          v-else
+          class="no-posts"
+        >
           <p>Wkrótce pojawią się tutaj pierwsze wpisy...</p>
         </div>
       </section>
@@ -44,7 +57,7 @@ useHead({
 })
 
 const { data: posts } = await useAsyncData('posts', () =>
-  queryContent('/blog').sort({ date: -1 }).limit(6).find()
+  queryContent('/blog').sort({ date: -1 }).limit(6).find(),
 )
 
 const formatDate = (date: string) => {

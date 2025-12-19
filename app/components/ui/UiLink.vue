@@ -84,9 +84,17 @@ const componentTag = computed(() => {
 </script>
 
 <template>
-  <component :is="componentTag" v-bind="linkProps" :class="computedClasses">
+  <component
+    :is="componentTag"
+    v-bind="linkProps"
+    :class="computedClasses"
+  >
     <slot />
-    <span v-if="external && showExternalIcon" class="ui-link__external-icon" aria-hidden="true">
+    <span
+      v-if="external && showExternalIcon"
+      class="ui-link__external-icon"
+      aria-hidden="true"
+    >
       ↗
     </span>
   </component>

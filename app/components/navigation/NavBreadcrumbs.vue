@@ -58,10 +58,10 @@ const computedClasses = computed(() => {
 const structuredData = computed(() => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
-  itemListElement: props.items.map((item, index) => ({
+  'itemListElement': props.items.map((item, index) => ({
     '@type': 'ListItem',
-    position: index + 1,
-    name: item.label,
+    'position': index + 1,
+    'name': item.label,
     ...(item.path && { item: item.path }),
   })),
 }))
@@ -78,7 +78,10 @@ useHead({
 </script>
 
 <template>
-  <nav :class="computedClasses" aria-label="Breadcrumb">
+  <nav
+    :class="computedClasses"
+    aria-label="Breadcrumb"
+  >
     <ol class="nav-breadcrumbs__list">
       <li
         v-for="(item, index) in items"
@@ -87,9 +90,18 @@ useHead({
         :class="{ 'nav-breadcrumbs__item--current': index === items.length - 1 }"
       >
         <!-- Link items -->
-        <NuxtLink v-if="item.path" :to="item.path" class="nav-breadcrumbs__link">
+        <NuxtLink
+          v-if="item.path"
+          :to="item.path"
+          class="nav-breadcrumbs__link"
+        >
           <!-- Home icon for first item -->
-          <IconHome v-if="index === 0 && showHome" class="nav-breadcrumbs__home-icon" :size="16" :stroke-width="2" />
+          <IconHome
+            v-if="index === 0 && showHome"
+            class="nav-breadcrumbs__home-icon"
+            :size="16"
+            :stroke-width="2"
+          />
           <span v-else>{{ item.label }}</span>
         </NuxtLink>
 
@@ -103,8 +115,16 @@ useHead({
         </span>
 
         <!-- Separator (not after last item) -->
-        <span v-if="index < items.length - 1" class="nav-breadcrumbs__separator" aria-hidden="true">
-          <IconChevronRight v-if="separator === 'chevron'" :size="14" :stroke-width="2" />
+        <span
+          v-if="index < items.length - 1"
+          class="nav-breadcrumbs__separator"
+          aria-hidden="true"
+        >
+          <IconChevronRight
+            v-if="separator === 'chevron'"
+            :size="14"
+            :stroke-width="2"
+          />
           <span v-else>{{ separator }}</span>
         </span>
       </li>

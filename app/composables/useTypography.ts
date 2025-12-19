@@ -62,8 +62,8 @@ export const useTypography = () => {
    */
   const getFontFamily = (variant: TypographyVariant): string => {
     return isSerifVariant(variant)
-      ? "'Castoro', serif"
-      : "'Rethink Sans', sans-serif"
+      ? '\'Castoro\', serif'
+      : '\'Rethink Sans\', sans-serif'
   }
 
   return {

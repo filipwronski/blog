@@ -55,11 +55,23 @@ const slots = useSlots()
       <slot />
     </div>
 
-    <footer v-if="hasFooter" class="typo-quote__footer">
+    <footer
+      v-if="hasFooter"
+      class="typo-quote__footer"
+    >
       <slot name="footer">
-        <cite v-if="author" class="typo-quote__author">{{ author }}</cite>
-        <span v-if="author && source" class="typo-quote__separator">—</span>
-        <span v-if="source" class="typo-quote__source">{{ source }}</span>
+        <cite
+          v-if="author"
+          class="typo-quote__author"
+        >{{ author }}</cite>
+        <span
+          v-if="author && source"
+          class="typo-quote__separator"
+        >—</span>
+        <span
+          v-if="source"
+          class="typo-quote__source"
+        >{{ source }}</span>
       </slot>
     </footer>
   </blockquote>

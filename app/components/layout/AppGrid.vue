@@ -88,20 +88,21 @@ const computedStyles = computed(() => {
   const styles: Record<string, string> = {}
 
   // Desktop grid columns
-  const desktopColumns =
-    typeof props.columns === 'number' ? `repeat(${props.columns}, 1fr)` : props.columns
+  const desktopColumns
+    = typeof props.columns === 'number' ? `repeat(${props.columns}, 1fr)` : props.columns
 
   styles['--grid-columns-desktop'] = desktopColumns
 
   // Mobile grid columns
   if (props.mobileColumns) {
-    const mobileColumns =
-      typeof props.mobileColumns === 'number'
+    const mobileColumns
+      = typeof props.mobileColumns === 'number'
         ? `repeat(${props.mobileColumns}, 1fr)`
         : props.mobileColumns
 
     styles['--grid-columns-mobile'] = mobileColumns
-  } else {
+  }
+  else {
     styles['--grid-columns-mobile'] = '1fr' // Single column on mobile
   }
 
@@ -122,7 +123,11 @@ const computedStyles = computed(() => {
 </script>
 
 <template>
-  <component :is="as" :class="computedClasses" :style="computedStyles">
+  <component
+    :is="as"
+    :class="computedClasses"
+    :style="computedStyles"
+  >
     <slot />
   </component>
 </template>

@@ -7,4 +7,23 @@ export default defineContentConfig({
       source: '**',
     }),
   },
+
+  // Prose configuration for better styling
+  prose: {
+    // Override default components with custom ones
+    p: 'ProseP',
+    h1: 'ProseH1',
+    h2: 'ProseH2',
+    h3: 'ProseH3',
+    ul: 'ProseUl',
+    ol: 'ProseOl',
+    li: 'ProseLi',
+    a: 'ProseA',
+    blockquote: 'ProseBlockquote',
+    code: 'ProseCode',
+    pre: 'ProsePre',
+    em: 'ProseEm',
+    strong: 'ProseStrong',
+    hr: 'ProseHr',
+  },
 })

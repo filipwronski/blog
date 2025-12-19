@@ -101,9 +101,16 @@ const wrapperComponent = computed(() => {
 </script>
 
 <template>
-  <component :is="wrapperComponent" :to="to" :class="computedClasses">
+  <component
+    :is="wrapperComponent"
+    :to="to"
+    :class="computedClasses"
+  >
     <!-- Image -->
-    <div v-if="imageSrc" class="content-card__image-wrapper">
+    <div
+      v-if="imageSrc"
+      class="content-card__image-wrapper"
+    >
       <NuxtImg
         :src="imageSrc"
         :alt="imageAlt || title"
@@ -117,11 +124,20 @@ const wrapperComponent = computed(() => {
     <!-- Content -->
     <div class="content-card__content">
       <!-- Meta (date, read time) -->
-      <div v-if="date || readTime" class="content-card__meta">
-        <time v-if="date" :datetime="typeof date === 'string' ? date : date.toISOString()">
+      <div
+        v-if="date || readTime"
+        class="content-card__meta"
+      >
+        <time
+          v-if="date"
+          :datetime="typeof date === 'string' ? date : date.toISOString()"
+        >
           {{ formattedDate }}
         </time>
-        <span v-if="date && readTime" class="content-card__separator">•</span>
+        <span
+          v-if="date && readTime"
+          class="content-card__separator"
+        >•</span>
         <span v-if="readTime">{{ readTime }} min czytania</span>
       </div>
 
@@ -131,13 +147,23 @@ const wrapperComponent = computed(() => {
       </h3>
 
       <!-- Description -->
-      <p v-if="description" class="content-card__description text-3">
+      <p
+        v-if="description"
+        class="content-card__description text-3"
+      >
         {{ description }}
       </p>
 
       <!-- Tags -->
-      <div v-if="tags && tags.length" class="content-card__tags">
-        <span v-for="tag in tags" :key="tag" class="content-card__tag">
+      <div
+        v-if="tags && tags.length"
+        class="content-card__tags"
+      >
+        <span
+          v-for="tag in tags"
+          :key="tag"
+          class="content-card__tag"
+        >
           {{ tag }}
         </span>
       </div>

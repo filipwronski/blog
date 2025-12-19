@@ -68,7 +68,11 @@ const componentTag = computed(() => {
 </script>
 
 <template>
-  <component :is="componentTag" v-bind="linkProps" :class="computedClasses">
+  <component
+    :is="componentTag"
+    v-bind="linkProps"
+    :class="computedClasses"
+  >
     <slot />
   </component>
 </template>
