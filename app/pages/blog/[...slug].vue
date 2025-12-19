@@ -191,13 +191,18 @@
                 class="article-tags"
               >
                 <span class="tags-label">Tags:</span>
-                <UiBadge
+                <NuxtLink
                   v-for="tag in page.tags"
                   :key="tag"
-                  variant="default"
+                  :to="`/blog/tag/${slugify(tag)}`"
                 >
-                  {{ tag }}
-                </UiBadge>
+                  <UiBadge
+                    variant="default"
+                    clickable
+                  >
+                    {{ tag }}
+                  </UiBadge>
+                </NuxtLink>
               </div>
 
               <!-- Share Buttons -->
@@ -321,9 +326,9 @@
                       v-for="cat in categories"
                       :key="cat.name"
                     >
-                      <a :href="`/blog?category=${cat.name}`">
+                      <NuxtLink :to="`/blog/category/${slugify(cat.name)}`">
                         {{ cat.name }} <span>({{ cat.count }})</span>
-                      </a>
+                      </NuxtLink>
                     </li>
                   </ul>
                 </div>
@@ -344,15 +349,19 @@
                 </button>
                 <div class="sidebar-content">
                   <div class="sidebar-tags">
-                    <UiBadge
+                    <NuxtLink
                       v-for="tag in popularTags"
                       :key="tag"
-                      variant="default"
-                      size="small"
-                      clickable
+                      :to="`/blog/tag/${slugify(tag)}`"
                     >
-                      {{ tag }}
-                    </UiBadge>
+                      <UiBadge
+                        variant="default"
+                        size="small"
+                        clickable
+                      >
+                        {{ tag }}
+                      </UiBadge>
+                    </NuxtLink>
                   </div>
                 </div>
               </div>
@@ -427,27 +436,21 @@
         <div class="footer-links">
           <UiLink
             variant="footer"
-            to="/category/design"
+            to="/blog/category/design"
           >
             Design
           </UiLink>
           <UiLink
             variant="footer"
-            to="/category/development"
+            to="/blog/category/programming"
           >
-            Development
+            Programming
           </UiLink>
           <UiLink
             variant="footer"
-            to="/category/marketing"
+            to="/blog/category/performance"
           >
-            Marketing
-          </UiLink>
-          <UiLink
-            variant="footer"
-            to="/category/business"
-          >
-            Business
+            Performance
           </UiLink>
         </div>
       </template>
@@ -457,6 +460,7 @@
 
 <script setup lang="ts">
 import { IconChevronRight } from '@tabler/icons-vue'
+import { slugify } from '~/utils/slug'
 
 const route = useRoute()
 
