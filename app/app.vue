@@ -1,8 +1,9 @@
 <script setup lang="ts">
 // Load Google Fonts for Cutmakers styleguide
+// Using font-display=optional for better CLS (no layout shift)
 useHead({
   link: [
-    // Preconnect to Google Fonts
+    // Preconnect to Google Fonts for faster DNS resolution
     {
       rel: 'preconnect',
       href: 'https://fonts.googleapis.com',
@@ -12,19 +13,15 @@ useHead({
       href: 'https://fonts.gstatic.com',
       crossorigin: 'anonymous',
     },
-    // Rethink Sans (400, 600, 800)
+    // Rethink Sans (400, 600, 800) - using font-display=optional
     {
-      rel: 'preload',
-      as: 'style',
-      onload: "this.rel='stylesheet'",
-      href: 'https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;600;800&display=swap',
+      rel: 'stylesheet',
+      href: 'https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;600;800&display=optional',
     },
-    // Castoro (regular, italic)
+    // Castoro (regular, italic) - using font-display=optional
     {
-      rel: 'preload',
-      as: 'style',
-      onload: "this.rel='stylesheet'",
-      href: 'https://fonts.googleapis.com/css2?family=Castoro:ital@0;1&display=swap',
+      rel: 'stylesheet',
+      href: 'https://fonts.googleapis.com/css2?family=Castoro:ital@0;1&display=optional',
     },
   ],
 })

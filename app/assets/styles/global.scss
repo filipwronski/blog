@@ -16,6 +16,12 @@
 // GLOBAL BODY STYLES
 // ============================================================================
 
+// Ensure smooth font loading without layout shift
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 body {
   margin: 0;
   font-family: $font-primary;

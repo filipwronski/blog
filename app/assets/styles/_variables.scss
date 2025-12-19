@@ -21,9 +21,10 @@ $black: #000000;
 // TYPOGRAPHY
 // ============================================================================
 
-// Font Families
-$font-primary: 'Rethink Sans', sans-serif;
-$font-serif: 'Castoro', serif;
+// Font Families with proper fallbacks
+// Fallbacks chosen for similar metrics to prevent layout shift
+$font-primary: 'Rethink Sans', 'Arial', 'Helvetica', sans-serif;
+$font-serif: 'Castoro', 'Georgia', 'Times New Roman', serif;
 
 // Font Weights
 $font-weight-regular: 400;

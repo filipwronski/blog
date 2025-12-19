@@ -15,6 +15,15 @@ export default defineNuxtConfig({
 
   modules: ['@nuxt/content', '@nuxt/image', '@nuxtjs/fontaine'],
 
+  // Fontaine configuration - generates font fallbacks to prevent layout shift
+  // Note: Using Google Fonts, so fontaine will use fallback metrics only
+  fontMetrics: {
+    fonts: [
+      'Rethink Sans',
+      'Castoro',
+    ],
+  },
+
   // SEO optimization
   app: {
     head: {
