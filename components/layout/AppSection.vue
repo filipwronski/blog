@@ -83,7 +83,7 @@ const computedClasses = computed(() => {
 
   // Large spacing
   &--spacing-large {
-    margin: 12rem 0;
+    margin: 8rem 0;
 
     @include mobile {
       margin: 4.5rem 0;

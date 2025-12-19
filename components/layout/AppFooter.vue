@@ -21,12 +21,20 @@
 
 interface AppFooterProps {
   /**
+   * Maximum width of the footer container
+   * @default '1200px'
+   */
+  maxWidth?: string
+
+  /**
    * Custom CSS class
    */
   class?: string
 }
 
-const props = defineProps<AppFooterProps>()
+const props = withDefaults(defineProps<AppFooterProps>(), {
+  maxWidth: '1200px',
+})
 
 const computedClasses = computed(() => {
   const classes: string[] = ['app-footer']
@@ -41,7 +49,7 @@ const computedClasses = computed(() => {
 
 <template>
   <footer :class="computedClasses">
-    <AppContainer>
+    <AppContainer :max-width="maxWidth">
       <AppGrid
         columns="7fr 3fr 2fr"
         mobile-columns="1fr 1fr"

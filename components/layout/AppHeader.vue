@@ -33,6 +33,12 @@ interface AppHeaderProps {
   logoTo?: string
 
   /**
+   * Maximum width of the header container
+   * @default '1200px'
+   */
+  maxWidth?: string
+
+  /**
    * Custom CSS class
    */
   class?: string
@@ -42,6 +48,7 @@ const props = withDefaults(defineProps<AppHeaderProps>(), {
   logoSrc: '/logo.svg',
   logoAlt: 'Logo',
   logoTo: '/',
+  maxWidth: '1200px',
 })
 
 // Mobile menu state
@@ -77,7 +84,7 @@ const computedClasses = computed(() => {
 
 <template>
   <header :class="computedClasses">
-    <AppContainer class="app-header__container">
+    <AppContainer :max-width="maxWidth" class="app-header__container">
       <AppGrid
         columns="250px 1fr"
         mobile-columns="1fr 105px 48px"
