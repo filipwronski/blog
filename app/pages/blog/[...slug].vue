@@ -1,459 +1,232 @@
 <template>
-  <div class="blog-article-page">
-    <!-- Header -->
-    <AppHeader
-      logo-src="/logo.svg"
-      logo-alt="FW Blog"
-      logo-to="/"
-      max-width="1400px"
+  <BlogLayout>
+    <BlogContentWrapper
+      :breadcrumbs="breadcrumbItems"
+      :show-breadcrumbs="true"
+      :show-sidebar="true"
     >
-      <template #nav>
-        <NavMenu>
-          <NavLink to="/">
-            Home
-          </NavLink>
-          <NavLink to="/blog">
-            Blog
-          </NavLink>
-          <NavLink
-            to="/about"
-            external
-          >
-            About
-          </NavLink>
-        </NavMenu>
-      </template>
-      <template #mobile-cta>
-        <UiButton
-          variant="full"
-          to="/contact"
+      <!-- Main Article Content -->
+      <article class="article-content">
+        <!-- Category Badge -->
+        <div
+          v-if="page?.category"
+          class="category-badge"
         >
-          Contact
-        </UiButton>
-      </template>
-    </AppHeader>
+          <UiBadge
+            variant="default"
+            size="default"
+          >
+            {{ page.category }}
+          </UiBadge>
+        </div>
 
-    <!-- Mobile Menu -->
-    <AppMobileMenu v-model="isMobileMenuOpen">
-      <NavLink to="/">
-        Home
-      </NavLink>
-      <NavLink to="/blog">
-        Blog
-      </NavLink>
-      <NavLink to="/about">
-        About
-      </NavLink>
-    </AppMobileMenu>
+        <!-- Article Header -->
+        <TypoHeading
+          :level="1"
+          class="article-title"
+        >
+          {{ page?.title }}
+        </TypoHeading>
 
-    <!-- Main Content with Sidebar -->
-    <AppSection spacing="large">
-      <AppContainer max-width="1400px">
-        <!-- Breadcrumbs -->
-        <NavBreadcrumbs
-          :items="breadcrumbItems"
-          show-home
-          separator="/"
+        <!-- Meta Information -->
+        <div class="article-meta">
+          <span
+            v-if="page?.date"
+            class="meta-item"
+          >{{ formatDate(page.date) }}</span>
+          <template v-if="page?.author">
+            <span class="meta-separator">by</span>
+            <span class="meta-item">{{ page.author }}</span>
+          </template>
+          <template v-if="page?.reviewer">
+            <span class="meta-separator">|</span>
+            <span class="meta-item">Reviewed by: {{ page.reviewer }}</span>
+          </template>
+        </div>
+
+        <!-- Featured Image -->
+        <div
+          v-if="page?.image"
+          class="featured-image"
+        >
+          <img
+            :src="page.image"
+            :alt="page.title || 'Article image'"
+          >
+        </div>
+
+        <!-- Introduction -->
+        <div
+          v-if="page?.intro"
+          class="article-intro"
+        >
+          <p
+            v-for="(paragraph, index) in page.intro"
+            :key="index"
+          >
+            {{ paragraph }}
+          </p>
+        </div>
+
+        <!-- Table of Contents -->
+        <div
+          v-if="page?.body?.toc?.links && page.body.toc.links.length > 0"
+          class="table-of-contents"
+        >
+          <h2>Spis treści</h2>
+          <ul class="toc-list">
+            <li
+              v-for="link in page.body.toc.links"
+              :key="link.id"
+            >
+              <a
+                :href="`#${link.id}`"
+                class="toc-link"
+              >
+                <IconChevronRight
+                  size="16"
+                  stroke="2"
+                />
+                <span>{{ link.text }}</span>
+              </a>
+              <!-- Nested TOC -->
+              <ul
+                v-if="link.children && link.children.length > 0"
+                class="toc-nested"
+              >
+                <li
+                  v-for="child in link.children"
+                  :key="child.id"
+                >
+                  <a :href="`#${child.id}`">{{ child.text }}</a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Markdown Content -->
+        <ContentRenderer
+          v-if="page"
+          :value="page"
+          class="markdown-content"
         />
-      </AppContainer>
-      <AppContainer max-width="1400px">
-        <div class="article-layout">
-          <!-- Main Article Content -->
-          <article class="article-content">
-            <!-- Category Badge -->
-            <div
-              v-if="page?.category"
-              class="category-badge"
+
+        <!-- Call to Action -->
+        <div
+          v-if="page?.cta"
+          class="article-cta"
+        >
+          <h3>{{ page.cta.title || 'Ready to take action?' }}</h3>
+          <p>{{ page.cta.description || 'Get in touch to learn more.' }}</p>
+          <UiButton
+            variant="full"
+            size="large"
+            :to="page.cta.link || '/contact'"
+          >
+            {{ page.cta.button || 'Get Started' }}
+          </UiButton>
+        </div>
+
+        <!-- Article Footer -->
+        <div class="article-footer">
+          <!-- Tags -->
+          <div
+            v-if="page?.tags && page.tags.length > 0"
+            class="article-tags"
+          >
+            <span class="tags-label">Tags:</span>
+            <NuxtLink
+              v-for="tag in page.tags"
+              :key="tag"
+              :to="`/blog/tag/${slugify(tag)}`"
             >
               <UiBadge
                 variant="default"
-                size="default"
+                clickable
               >
-                {{ page.category }}
+                {{ tag }}
               </UiBadge>
-            </div>
+            </NuxtLink>
+          </div>
 
-            <!-- Article Header -->
-            <TypoHeading
-              :level="1"
-              class="article-title"
-            >
-              {{ page?.title }}
-            </TypoHeading>
-
-            <!-- Meta Information -->
-            <div class="article-meta">
-              <span
-                v-if="page?.date"
-                class="meta-item"
-              >{{ formatDate(page.date) }}</span>
-              <template v-if="page?.author">
-                <span class="meta-separator">by</span>
-                <span class="meta-item">{{ page.author }}</span>
-              </template>
-              <template v-if="page?.reviewer">
-                <span class="meta-separator">|</span>
-                <span class="meta-item">Reviewed by: {{ page.reviewer }}</span>
-              </template>
-            </div>
-
-            <!-- Featured Image -->
-            <div
-              v-if="page?.image"
-              class="featured-image"
-            >
-              <img
-                :src="page.image"
-                :alt="page.title || 'Article image'"
-              >
-            </div>
-
-            <!-- Introduction -->
-            <div
-              v-if="page?.intro"
-              class="article-intro"
-            >
-              <p
-                v-for="(paragraph, index) in page.intro"
-                :key="index"
-              >
-                {{ paragraph }}
-              </p>
-            </div>
-
-            <!-- Table of Contents -->
-            <div
-              v-if="page?.body?.toc?.links && page.body.toc.links.length > 0"
-              class="table-of-contents"
-            >
-              <h2>Spis treści</h2>
-              <ul class="toc-list">
-                <li
-                  v-for="link in page.body.toc.links"
-                  :key="link.id"
-                >
-                  <a
-                    :href="`#${link.id}`"
-                    class="toc-link"
-                  >
-                    <IconChevronRight
-                      size="16"
-                      stroke="2"
-                    />
-                    <span>{{ link.text }}</span>
-                  </a>
-                  <!-- Nested TOC -->
-                  <ul
-                    v-if="link.children && link.children.length > 0"
-                    class="toc-nested"
-                  >
-                    <li
-                      v-for="child in link.children"
-                      :key="child.id"
-                    >
-                      <a :href="`#${child.id}`">{{ child.text }}</a>
-                    </li>
-                  </ul>
-                </li>
-              </ul>
-            </div>
-
-            <!-- Markdown Content -->
-            <ContentRenderer
-              v-if="page"
-              :value="page"
-              class="markdown-content"
-            />
-
-            <!-- Call to Action -->
-            <div
-              v-if="page?.cta"
-              class="article-cta"
-            >
-              <h3>{{ page.cta.title || 'Ready to take action?' }}</h3>
-              <p>{{ page.cta.description || 'Get in touch to learn more.' }}</p>
+          <!-- Share Buttons -->
+          <div class="article-share">
+            <span class="share-label">Share this article:</span>
+            <div class="share-buttons">
               <UiButton
-                variant="full"
-                size="large"
-                :to="page.cta.link || '/contact'"
+                variant="outline"
+                size="small"
+                @click="shareOnTwitter"
               >
-                {{ page.cta.button || 'Get Started' }}
+                Twitter
+              </UiButton>
+              <UiButton
+                variant="outline"
+                size="small"
+                @click="shareOnLinkedIn"
+              >
+                LinkedIn
+              </UiButton>
+              <UiButton
+                variant="outline"
+                size="small"
+                @click="shareOnFacebook"
+              >
+                Facebook
               </UiButton>
             </div>
-
-            <!-- Article Footer -->
-            <div class="article-footer">
-              <!-- Tags -->
-              <div
-                v-if="page?.tags && page.tags.length > 0"
-                class="article-tags"
-              >
-                <span class="tags-label">Tags:</span>
-                <NuxtLink
-                  v-for="tag in page.tags"
-                  :key="tag"
-                  :to="`/blog/tag/${slugify(tag)}`"
-                >
-                  <UiBadge
-                    variant="default"
-                    clickable
-                  >
-                    {{ tag }}
-                  </UiBadge>
-                </NuxtLink>
-              </div>
-
-              <!-- Share Buttons -->
-              <div class="article-share">
-                <span class="share-label">Share this article:</span>
-                <div class="share-buttons">
-                  <UiButton
-                    variant="outline"
-                    size="small"
-                    @click="shareOnTwitter"
-                  >
-                    Twitter
-                  </UiButton>
-                  <UiButton
-                    variant="outline"
-                    size="small"
-                    @click="shareOnLinkedIn"
-                  >
-                    LinkedIn
-                  </UiButton>
-                  <UiButton
-                    variant="outline"
-                    size="small"
-                    @click="shareOnFacebook"
-                  >
-                    Facebook
-                  </UiButton>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Floating Sidebar -->
-          <aside class="floating-sidebar">
-            <div class="sidebar-sticky">
-              <!-- Quick Navigation -->
-              <div
-                v-if="page?.body?.toc?.links && page.body.toc.links.length > 0"
-                class="sidebar-section"
-                :class="{ 'is-open': openSection === 'on-this-page' }"
-              >
-                <button
-                  class="sidebar-title"
-                  @click="toggleSection('on-this-page')"
-                >
-                  <span>Na tej stronie</span>
-                  <IconChevronRight class="sidebar-icon" />
-                </button>
-                <div class="sidebar-content">
-                  <ul class="sidebar-links">
-                    <li
-                      v-for="link in page.body.toc.links"
-                      :key="link.id"
-                    >
-                      <a :href="`#${link.id}`">{{ link.text }}</a>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <!-- Related Articles -->
-              <div
-                v-if="relatedArticles && relatedArticles.length > 0"
-                class="sidebar-section"
-                :class="{ 'is-open': openSection === 'related' }"
-              >
-                <button
-                  class="sidebar-title"
-                  @click="toggleSection('related')"
-                >
-                  <span>Powiązane artykuły</span>
-                  <IconChevronRight class="sidebar-icon" />
-                </button>
-                <div class="sidebar-content">
-                  <ul class="sidebar-articles">
-                    <li
-                      v-for="article in relatedArticles"
-                      :key="article._path"
-                    >
-                      <NuxtLink :to="article._path">
-                        <div
-                          v-if="article.image"
-                          class="sidebar-article-thumb"
-                        >
-                          <img
-                            :src="article.image"
-                            :alt="article.title"
-                          >
-                        </div>
-                        <div class="sidebar-article-info">
-                          <span class="sidebar-article-title">{{ article.title }}</span>
-                          <span
-                            v-if="article.date"
-                            class="sidebar-article-date"
-                          >
-                            {{ formatDateShort(article.date) }}
-                          </span>
-                        </div>
-                      </NuxtLink>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <!-- Categories -->
-              <div
-                v-if="categories && categories.length > 0"
-                class="sidebar-section"
-                :class="{ 'is-open': openSection === 'categories' }"
-              >
-                <button
-                  class="sidebar-title"
-                  @click="toggleSection('categories')"
-                >
-                  <span>Kategorie</span>
-                  <IconChevronRight class="sidebar-icon" />
-                </button>
-                <div class="sidebar-content">
-                  <ul class="sidebar-categories">
-                    <li
-                      v-for="cat in categories"
-                      :key="cat.name"
-                    >
-                      <NuxtLink :to="`/blog/category/${slugify(cat.name)}`">
-                        {{ cat.name }} <span>({{ cat.count }})</span>
-                      </NuxtLink>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <!-- Popular Tags -->
-              <div
-                v-if="popularTags && popularTags.length > 0"
-                class="sidebar-section"
-                :class="{ 'is-open': openSection === 'tags' }"
-              >
-                <button
-                  class="sidebar-title"
-                  @click="toggleSection('tags')"
-                >
-                  <span>Popularne tagi</span>
-                  <IconChevronRight class="sidebar-icon" />
-                </button>
-                <div class="sidebar-content">
-                  <div class="sidebar-tags">
-                    <NuxtLink
-                      v-for="tag in popularTags"
-                      :key="tag"
-                      :to="`/blog/tag/${slugify(tag)}`"
-                    >
-                      <UiBadge
-                        variant="default"
-                        size="small"
-                        clickable
-                      >
-                        {{ tag }}
-                      </UiBadge>
-                    </NuxtLink>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </aside>
+          </div>
         </div>
-      </AppContainer>
-    </AppSection>
+      </article>
 
-    <!-- Footer -->
-    <AppFooter max-width="1400px">
-      <template #column-1>
-        <TypoHeading
-          :level="3"
-          variant="title-3"
+      <!-- Sidebar -->
+      <template #sidebar>
+        <!-- Quick Navigation -->
+        <BlogSidebarSection
+          v-if="page?.body?.toc?.links && page.body.toc.links.length > 0"
+          title="Na tej stronie"
+          :default-open="true"
         >
-          About FW Blog
-        </TypoHeading>
-        <TypoText variant="text-3">
-          We create beautiful, functional web experiences using modern technologies and design principles. Stay updated with the latest trends in web design and development.
-        </TypoText>
-      </template>
+          <ul class="sidebar-links">
+            <li
+              v-for="link in page.body.toc.links"
+              :key="link.id"
+            >
+              <a :href="`#${link.id}`">{{ link.text }}</a>
+            </li>
+          </ul>
+        </BlogSidebarSection>
 
-      <template #column-2>
-        <TypoHeading
-          :level="3"
-          variant="title-3"
+        <!-- Related Articles -->
+        <BlogSidebarSection
+          v-if="relatedArticles && relatedArticles.length > 0"
+          title="Powiązane artykuły"
+          :default-open="false"
         >
-          Quick Links
-        </TypoHeading>
-        <div class="footer-links">
-          <UiLink
-            variant="footer"
-            to="/"
-          >
-            Home
-          </UiLink>
-          <UiLink
-            variant="footer"
-            to="/blog"
-          >
-            Blog
-          </UiLink>
-          <UiLink
-            variant="footer"
-            to="/about"
-          >
-            About
-          </UiLink>
-          <UiLink
-            variant="footer"
-            to="/contact"
-          >
-            Contact
-          </UiLink>
-          <UiLink
-            variant="footer"
-            to="/services"
-          >
-            Services
-          </UiLink>
-        </div>
-      </template>
+          <BlogArticleList :articles="relatedArticles" />
+        </BlogSidebarSection>
 
-      <template #column-3>
-        <TypoHeading
-          :level="3"
-          variant="title-3"
+        <!-- Categories -->
+        <BlogSidebarSection
+          v-if="categories && categories.length > 0"
+          title="Kategorie"
+          :default-open="false"
         >
-          Categories
-        </TypoHeading>
-        <div class="footer-links">
-          <UiLink
-            variant="footer"
-            to="/blog/category/design"
-          >
-            Design
-          </UiLink>
-          <UiLink
-            variant="footer"
-            to="/blog/category/programming"
-          >
-            Programming
-          </UiLink>
-          <UiLink
-            variant="footer"
-            to="/blog/category/performance"
-          >
-            Performance
-          </UiLink>
-        </div>
+          <BlogCategoryList :categories="categories" />
+        </BlogSidebarSection>
+
+        <!-- Popular Tags -->
+        <BlogSidebarSection
+          v-if="popularTags && popularTags.length > 0"
+          title="Popularne tagi"
+          :default-open="false"
+        >
+          <BlogTagList :tags="popularTags" />
+        </BlogSidebarSection>
       </template>
-    </AppFooter>
-  </div>
+    </BlogContentWrapper>
+  </BlogLayout>
 </template>
 
 <script setup lang="ts">
@@ -542,27 +315,11 @@ const breadcrumbItems = computed(() => {
   return items
 })
 
-// Sidebar state
-const isMobileMenuOpen = ref(false)
-const openSection = ref('on-this-page')
-
-const toggleSection = (section: string) => {
-  openSection.value = openSection.value === section ? '' : section
-}
-
 // Date formatting
 const formatDate = (date: string) => {
   return new Date(date).toLocaleDateString('pl-PL', {
     year: 'numeric',
     month: 'long',
-    day: 'numeric',
-  })
-}
-
-const formatDateShort = (date: string) => {
-  return new Date(date).toLocaleDateString('pl-PL', {
-    year: 'numeric',
-    month: 'short',
     day: 'numeric',
   })
 }
@@ -618,41 +375,18 @@ if (page.value) {
 @use "@/assets/styles/_variables.scss" as *;
 @use "@/assets/styles/_mixins.scss" as *;
 
-.blog-article-page {
-  background: $cream-01;
-  min-height: 100vh;
-  padding-top: 5rem;
-
-  @include mobile {
-    padding-top: 4rem;
-  }
-}
-
-.article-layout {
-  display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 4rem;
-
-  @include tablet {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-}
-
-// Main Article Content
 .article-content {
-  background: $white;
-  padding: 3rem;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-
   @include mobile {
-    padding: 1.5rem;
+    padding: 0;
   }
 }
 
 .category-badge {
   margin-bottom: 1.5rem;
+
+  @include mobile {
+    margin-bottom: 1rem;
+  }
 }
 
 .article-title {
@@ -663,6 +397,10 @@ if (page.value) {
 
   @include mobile {
     font-size: 2rem;
+  }
+
+  @include small-mobile {
+    font-size: 1.75rem;
   }
 }
 
@@ -683,6 +421,10 @@ if (page.value) {
   .meta-separator {
     color: #999;
   }
+
+  @include small-mobile {
+    font-size: 0.85rem;
+  }
 }
 
 .featured-image {
@@ -694,6 +436,10 @@ if (page.value) {
     width: 100%;
     height: auto;
     display: block;
+  }
+
+  @include mobile {
+    margin: 1.5rem 0 2rem;
   }
 }
 
@@ -710,6 +456,10 @@ if (page.value) {
   @include mobile {
     font-size: 1.1rem;
   }
+
+  @include small-mobile {
+    font-size: 1.05rem;
+  }
 }
 
 // Table of Contents
@@ -725,6 +475,23 @@ if (page.value) {
     font-size: 1.5rem;
     margin-bottom: 1rem;
     color: $dark-01;
+  }
+
+  @include mobile {
+    padding: 1.5rem;
+    margin: 2rem 0;
+
+    h2 {
+      font-size: 1.25rem;
+    }
+  }
+
+  @include small-mobile {
+    padding: 1.25rem;
+
+    h2 {
+      font-size: 1.15rem;
+    }
   }
 }
 
@@ -763,6 +530,11 @@ if (page.value) {
     &:hover svg {
       transform: translateX(2px);
     }
+
+    @include small-mobile {
+      font-size: 0.95rem;
+      gap: 0.5rem;
+    }
   }
 }
 
@@ -785,6 +557,10 @@ if (page.value) {
         color: $green-01;
       }
     }
+
+    @include small-mobile {
+      font-size: 0.85rem;
+    }
   }
 }
 
@@ -792,7 +568,6 @@ if (page.value) {
 .markdown-content {
   margin: 2rem 0;
 
-  // Override default typography for better spacing
   :deep(h2) {
     font-size: 2.25rem !important;
     line-height: 1.3;
@@ -802,6 +577,10 @@ if (page.value) {
 
     @include mobile {
       font-size: 1.75rem !important;
+    }
+
+    @include small-mobile {
+      font-size: 1.5rem !important;
     }
   }
 
@@ -815,6 +594,10 @@ if (page.value) {
     @include mobile {
       font-size: 1.4rem !important;
     }
+
+    @include small-mobile {
+      font-size: 1.25rem !important;
+    }
   }
 
   :deep(p) {
@@ -825,6 +608,10 @@ if (page.value) {
 
     @include mobile {
       font-size: 1.05rem !important;
+    }
+
+    @include small-mobile {
+      font-size: 1rem !important;
     }
   }
 }
@@ -849,6 +636,30 @@ if (page.value) {
     margin-bottom: 2rem;
     color: $dark-02;
   }
+
+  @include mobile {
+    padding: 2rem;
+
+    h3 {
+      font-size: 1.5rem;
+    }
+
+    p {
+      font-size: 1.05rem;
+    }
+  }
+
+  @include small-mobile {
+    padding: 1.5rem;
+
+    h3 {
+      font-size: 1.3rem;
+    }
+
+    p {
+      font-size: 1rem;
+    }
+  }
 }
 
 // Article Footer
@@ -856,6 +667,11 @@ if (page.value) {
   margin-top: 4rem;
   padding-top: 3rem;
   border-top: 2px solid $light-01;
+
+  @include mobile {
+    margin-top: 3rem;
+    padding-top: 2rem;
+  }
 }
 
 .article-tags {
@@ -868,6 +684,14 @@ if (page.value) {
   .tags-label {
     font-weight: 600;
     color: $dark-01;
+  }
+
+  @include small-mobile {
+    gap: 0.5rem;
+
+    .tags-label {
+      font-size: 0.9rem;
+    }
   }
 }
 
@@ -887,72 +711,18 @@ if (page.value) {
     gap: 0.5rem;
     flex-wrap: wrap;
   }
-}
 
-// Floating Sidebar
-.floating-sidebar {
-  @include tablet {
-    display: none;
+  @include small-mobile {
+    gap: 0.5rem;
+
+    .share-label {
+      font-size: 0.9rem;
+      width: 100%;
+    }
   }
 }
 
-.sidebar-sticky {
-  position: sticky;
-  top: 6rem;
-  align-self: flex-start;
-}
-
-.sidebar-section {
-  background: $white;
-  border-radius: 8px;
-  margin-bottom: 1rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  overflow: hidden;
-  transition: all 0.3s ease;
-}
-
-.sidebar-title {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: $dark-01;
-  padding: 1.25rem 1.5rem;
-  background: none;
-  border: none;
-  cursor: pointer;
-  text-align: left;
-  transition: background-color 0.2s;
-
-  &:hover {
-    background-color: #f8f9fa;
-  }
-
-  .sidebar-icon {
-    flex-shrink: 0;
-    transition: transform 0.3s ease;
-    color: $dark-02;
-  }
-}
-
-.sidebar-section.is-open .sidebar-title .sidebar-icon {
-  transform: rotate(90deg);
-}
-
-.sidebar-content {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease;
-  padding: 0 1.5rem;
-}
-
-.sidebar-section.is-open .sidebar-content {
-  max-height: 1000px;
-  padding: 0 1.5rem 1.5rem;
-}
-
+// Sidebar Links
 .sidebar-links {
   list-style: none;
   padding: 0;
@@ -978,229 +748,5 @@ if (page.value) {
       }
     }
   }
-}
-
-.sidebar-articles {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-
-  li {
-    margin-bottom: 1rem;
-
-    &:last-child {
-      margin-bottom: 0;
-    }
-
-    a {
-      display: flex;
-      gap: 1rem;
-      text-decoration: none;
-      transition: opacity 0.2s;
-
-      &:hover {
-        opacity: 0.7;
-      }
-    }
-  }
-}
-
-.sidebar-article-thumb {
-  width: 80px;
-  height: 50px;
-  flex-shrink: 0;
-  border-radius: 4px;
-  overflow: hidden;
-  background: $light-01;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-}
-
-.sidebar-article-info {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.sidebar-article-title {
-  color: $dark-01;
-  font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1.4;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.sidebar-article-date {
-  color: #999;
-  font-size: 0.8rem;
-}
-
-.sidebar-categories {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-
-  li {
-    margin-bottom: 0.5rem;
-
-    &:last-child {
-      margin-bottom: 0;
-    }
-
-    a {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: #666;
-      text-decoration: none;
-      font-size: 0.95rem;
-      padding: 0.5rem 0;
-      transition: color 0.2s;
-
-      &:hover {
-        color: $green-01;
-      }
-
-      span {
-        color: #999;
-        font-size: 0.85rem;
-      }
-    }
-  }
-}
-
-.sidebar-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-// Article Sections
-.article-section {
-  margin: 4rem 0;
-}
-
-// Icon Lists
-.icon-list {
-  list-style: none;
-  padding: 0;
-  margin: 2rem 0;
-
-  li {
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-    align-items: flex-start;
-
-    .list-icon {
-      flex-shrink: 0;
-      margin-top: 0.25rem;
-      color: $green-01;
-    }
-
-    .list-content {
-      flex: 1;
-      font-size: 1.125rem;
-      line-height: 1.7;
-      color: #333;
-
-      strong {
-        color: $dark-01;
-        font-weight: 600;
-      }
-    }
-  }
-
-  &.small {
-    li {
-      margin-bottom: 0.75rem;
-
-      .list-content {
-        font-size: 1rem;
-      }
-    }
-  }
-}
-
-// Images
-.content-image {
-  margin: 2.5rem 0;
-  border-radius: 8px;
-  overflow: hidden;
-
-  img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-}
-
-.content-image-large {
-  margin: 4rem -3rem;
-
-  @include mobile {
-    margin: 3rem -1.5rem;
-  }
-
-  img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  .image-caption {
-    text-align: center;
-    font-size: 0.95rem;
-    color: #666;
-    font-style: italic;
-    margin-top: 1rem;
-    padding: 0 3rem;
-
-    @include mobile {
-      padding: 0 1.5rem;
-    }
-  }
-}
-
-// Quote
-.article-quote {
-  background: #f8f9fa;
-  border-left: 4px solid $green-01;
-  padding: 2rem 2rem 2rem 2.5rem;
-  margin: 3rem 0;
-  font-size: 1.3rem;
-  line-height: 1.7;
-  font-style: italic;
-  color: #333;
-
-  cite {
-    display: block;
-    margin-top: 1rem;
-    font-size: 1rem;
-    color: #666;
-    font-style: normal;
-  }
-
-  @include mobile {
-    font-size: 1.15rem;
-    padding: 1.5rem 1.5rem 1.5rem 2rem;
-  }
-}
-
-// Footer Links
-.footer-links {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin-top: 1rem;
 }
 </style>

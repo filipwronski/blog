@@ -97,10 +97,17 @@ $gap-menu-mobile: 1.5rem;
 // BREAKPOINTS
 // ============================================================================
 
+// Mobile breakpoints
+$small-mobile-max: 480px;
 $mobile-max: 768px;
+
+// Tablet breakpoints
 $tablet-min: 769px;
 $tablet-max: 1024px;
+
+// Desktop breakpoints
 $desktop-min: 1025px;
+$large-desktop-min: 1440px;
 
 // Custom breakpoints
 $breakpoint-book-visit: 1000px;

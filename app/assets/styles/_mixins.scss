@@ -7,32 +7,58 @@
 // BREAKPOINT MIXINS
 // ============================================================================
 
+// Small mobile devices (max-width: 480px)
+@mixin small-mobile {
+  @media only screen and (max-width: $small-mobile-max) {
+    @content;
+  }
+}
+
+// Mobile devices (max-width: 768px)
 @mixin mobile {
   @media only screen and (max-width: $mobile-max) {
     @content;
   }
 }
 
+// Tablet devices only (769px - 1024px)
 @mixin tablet {
   @media only screen and (min-width: $tablet-min) and (max-width: $tablet-max) {
     @content;
   }
 }
 
+// Desktop devices (min-width: 1025px)
 @mixin desktop {
   @media only screen and (min-width: $desktop-min) {
     @content;
   }
 }
 
+// Large desktop devices (min-width: 1440px)
+@mixin large-desktop {
+  @media only screen and (min-width: $large-desktop-min) {
+    @content;
+  }
+}
+
+// Tablet and up (min-width: 769px)
 @mixin tablet-up {
   @media only screen and (min-width: $tablet-min) {
     @content;
   }
 }
 
+// Mobile and down (max-width: 768px)
 @mixin mobile-down {
   @media only screen and (max-width: $mobile-max) {
+    @content;
+  }
+}
+
+// Tablet and down (max-width: 1024px) - useful for hiding sidebar
+@mixin tablet-down {
+  @media only screen and (max-width: $tablet-max) {
     @content;
   }
 }

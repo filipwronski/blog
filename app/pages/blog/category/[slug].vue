@@ -1,350 +1,110 @@
 <template>
-  <div class="blog-category-page">
-    <!-- Header -->
-    <AppHeader
-      logo-src="/logo.svg"
-      logo-alt="FW Blog"
-      logo-to="/"
-      max-width="1400px"
+  <BlogLayout>
+    <BlogContentWrapper
+      :breadcrumbs="breadcrumbItems"
+      :show-breadcrumbs="true"
+      :show-sidebar="true"
     >
-      <template #nav>
-        <NavMenu>
-          <NavLink to="/">
-            Home
-          </NavLink>
-          <NavLink to="/blog">
-            Blog
-          </NavLink>
-          <NavLink
-            to="/about"
-            external
-          >
-            About
-          </NavLink>
-        </NavMenu>
-      </template>
-      <template #mobile-cta>
-        <UiButton
-          variant="full"
-          to="/contact"
+      <!-- Header z nazwą kategorii i licznikiem -->
+      <header class="category-header">
+        <UiBadge
+          variant="default"
+          size="large"
         >
-          Contact
-        </UiButton>
-      </template>
-    </AppHeader>
-
-    <!-- Mobile Menu -->
-    <AppMobileMenu v-model="isMobileMenuOpen">
-      <NavLink to="/">
-        Home
-      </NavLink>
-      <NavLink to="/blog">
-        Blog
-      </NavLink>
-      <NavLink to="/about">
-        About
-      </NavLink>
-    </AppMobileMenu>
-
-    <!-- Main Content with Sidebar -->
-    <AppSection spacing="large">
-      <!-- Breadcrumbs -->
-      <AppContainer max-width="1400px">
-        <NavBreadcrumbs
-          :items="breadcrumbItems"
-          show-home
-          separator="/"
-        />
-      </AppContainer>
-      <AppContainer max-width="1400px">
-        <div class="article-layout">
-          <!-- Main Content -->
-          <div class="category-content">
-            <!-- Header z nazwą kategorii i licznikiem -->
-            <header class="category-header">
-              <UiBadge
-                variant="default"
-                size="large"
-              >
-                {{ categoryName }}
-              </UiBadge>
-              <TypoHeading
-                :level="1"
-                class="category-title"
-              >
-                {{ categoryName }}
-              </TypoHeading>
-              <TypoText
-                variant="text-2"
-                class="category-description"
-              >
-                {{ categoryPostCount }} {{ categoryPostCount === 1 ? 'artykuł' : 'artykuły' }}
-              </TypoText>
-            </header>
-
-            <!-- Grid postów -->
-            <div
-              v-if="categoryPosts && categoryPosts.length > 0"
-              class="posts-grid"
-            >
-              <ContentCard
-                v-for="post in categoryPosts"
-                :key="post._path"
-                :title="post.title || ''"
-                :description="post.description || ''"
-                :to="post._path || ''"
-                :date="post.date ? formatDate(post.date) : ''"
-                :tags="post.tags"
-                :image-src="post.image"
-              />
-            </div>
-
-            <!-- Empty state -->
-            <div
-              v-else
-              class="empty-state"
-            >
-              <TypoText variant="text-2">
-                Brak postów w tej kategorii.
-              </TypoText>
-              <UiButton
-                variant="outline"
-                to="/blog"
-              >
-                Wróć do bloga
-              </UiButton>
-            </div>
-          </div>
-
-          <!-- Floating Sidebar -->
-          <aside class="floating-sidebar">
-            <div class="sidebar-sticky">
-              <!-- 1. Licznik postów w kategorii -->
-              <div
-                class="sidebar-section"
-                :class="{ 'is-open': openSection === 'count' }"
-              >
-                <button
-                  class="sidebar-title"
-                  @click="toggleSection('count')"
-                >
-                  <span>W tej kategorii</span>
-                  <IconChevronRight class="sidebar-icon" />
-                </button>
-                <div class="sidebar-content">
-                  <div class="category-stats">
-                    <div class="stat-item">
-                      <span class="stat-number">{{ categoryPostCount }}</span>
-                      <span class="stat-label">
-                        {{ categoryPostCount === 1 ? 'artykuł' : 'artykuły' }}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 2. Inne kategorie -->
-              <div
-                v-if="otherCategories && otherCategories.length > 0"
-                class="sidebar-section"
-                :class="{ 'is-open': openSection === 'categories' }"
-              >
-                <button
-                  class="sidebar-title"
-                  @click="toggleSection('categories')"
-                >
-                  <span>Inne kategorie</span>
-                  <IconChevronRight class="sidebar-icon" />
-                </button>
-                <div class="sidebar-content">
-                  <ul class="sidebar-categories">
-                    <li
-                      v-for="cat in otherCategories"
-                      :key="cat.name"
-                    >
-                      <NuxtLink :to="`/blog/category/${slugify(cat.name)}`">
-                        {{ cat.name }} <span>({{ cat.count }})</span>
-                      </NuxtLink>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <!-- 3. Ostatnio dodane posty -->
-              <div
-                v-if="recentPosts && recentPosts.length > 0"
-                class="sidebar-section"
-                :class="{ 'is-open': openSection === 'recent' }"
-              >
-                <button
-                  class="sidebar-title"
-                  @click="toggleSection('recent')"
-                >
-                  <span>Ostatnio dodane</span>
-                  <IconChevronRight class="sidebar-icon" />
-                </button>
-                <div class="sidebar-content">
-                  <ul class="sidebar-articles">
-                    <li
-                      v-for="post in recentPosts"
-                      :key="post._path"
-                    >
-                      <NuxtLink :to="post._path">
-                        <div
-                          v-if="post.image"
-                          class="sidebar-article-thumb"
-                        >
-                          <img
-                            :src="post.image"
-                            :alt="post.title"
-                          >
-                        </div>
-                        <div class="sidebar-article-info">
-                          <span class="sidebar-article-title">{{ post.title }}</span>
-                          <span
-                            v-if="post.date"
-                            class="sidebar-article-date"
-                          >
-                            {{ formatDateShort(post.date) }}
-                          </span>
-                        </div>
-                      </NuxtLink>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <!-- 4. Popularne tagi z tej kategorii -->
-              <div
-                v-if="categoryTags && categoryTags.length > 0"
-                class="sidebar-section"
-                :class="{ 'is-open': openSection === 'tags' }"
-              >
-                <button
-                  class="sidebar-title"
-                  @click="toggleSection('tags')"
-                >
-                  <span>Popularne tagi</span>
-                  <IconChevronRight class="sidebar-icon" />
-                </button>
-                <div class="sidebar-content">
-                  <div class="sidebar-tags">
-                    <NuxtLink
-                      v-for="tag in categoryTags"
-                      :key="tag"
-                      :to="`/blog/tag/${slugify(tag)}`"
-                    >
-                      <UiBadge
-                        variant="default"
-                        size="small"
-                        clickable
-                      >
-                        {{ tag }}
-                      </UiBadge>
-                    </NuxtLink>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </aside>
-        </div>
-      </AppContainer>
-    </AppSection>
-
-    <!-- Footer -->
-    <AppFooter max-width="1400px">
-      <template #column-1>
+          {{ categoryName }}
+        </UiBadge>
         <TypoHeading
-          :level="3"
-          variant="title-3"
+          :level="1"
+          class="category-title"
         >
-          About FW Blog
+          {{ categoryName }}
         </TypoHeading>
-        <TypoText variant="text-3">
-          We create beautiful, functional web experiences using modern technologies and design principles. Stay updated with the latest trends in web design and development.
+        <TypoText
+          variant="text-2"
+          class="category-description"
+        >
+          {{ categoryPostCount }} {{ categoryPostCount === 1 ? 'artykuł' : 'artykuły' }}
         </TypoText>
-      </template>
+      </header>
 
-      <template #column-2>
-        <TypoHeading
-          :level="3"
-          variant="title-3"
-        >
-          Quick Links
-        </TypoHeading>
-        <div class="footer-links">
-          <UiLink
-            variant="footer"
-            to="/"
-          >
-            Home
-          </UiLink>
-          <UiLink
-            variant="footer"
-            to="/blog"
-          >
-            Blog
-          </UiLink>
-          <UiLink
-            variant="footer"
-            to="/about"
-          >
-            About
-          </UiLink>
-          <UiLink
-            variant="footer"
-            to="/contact"
-          >
-            Contact
-          </UiLink>
-          <UiLink
-            variant="footer"
-            to="/services"
-          >
-            Services
-          </UiLink>
-        </div>
-      </template>
+      <!-- Grid postów -->
+      <div
+        v-if="categoryPosts && categoryPosts.length > 0"
+        class="posts-grid"
+      >
+        <ContentCard
+          v-for="post in categoryPosts"
+          :key="post._path"
+          :title="post.title || ''"
+          :description="post.description || ''"
+          :to="post._path || ''"
+          :date="post.date ? formatDate(post.date) : ''"
+          :tags="post.tags"
+          :image-src="post.image"
+        />
+      </div>
 
-      <template #column-3>
-        <TypoHeading
-          :level="3"
-          variant="title-3"
+      <!-- Empty state -->
+      <div
+        v-else
+        class="empty-state"
+      >
+        <TypoText variant="text-2">
+          Brak postów w tej kategorii.
+        </TypoText>
+        <UiButton
+          variant="outline"
+          to="/blog"
         >
-          Categories
-        </TypoHeading>
-        <div class="footer-links">
-          <UiLink
-            variant="footer"
-            to="/blog/category/design"
-          >
-            Design
-          </UiLink>
-          <UiLink
-            variant="footer"
-            to="/blog/category/programming"
-          >
-            Programming
-          </UiLink>
-          <UiLink
-            variant="footer"
-            to="/blog/category/performance"
-          >
-            Performance
-          </UiLink>
-        </div>
+          Wróć do bloga
+        </UiButton>
+      </div>
+
+      <!-- Sidebar -->
+      <template #sidebar>
+        <!-- Licznik postów w kategorii -->
+        <BlogSidebarSection
+          title="W tej kategorii"
+          :default-open="true"
+        >
+          <BlogStats :stats="statsData" />
+        </BlogSidebarSection>
+
+        <!-- Inne kategorie -->
+        <BlogSidebarSection
+          v-if="otherCategories && otherCategories.length > 0"
+          title="Inne kategorie"
+          :default-open="false"
+        >
+          <BlogCategoryList :categories="otherCategories" />
+        </BlogSidebarSection>
+
+        <!-- Ostatnio dodane posty -->
+        <BlogSidebarSection
+          v-if="recentPosts && recentPosts.length > 0"
+          title="Ostatnio dodane"
+          :default-open="false"
+        >
+          <BlogArticleList :articles="recentPosts" />
+        </BlogSidebarSection>
+
+        <!-- Popularne tagi z tej kategorii -->
+        <BlogSidebarSection
+          v-if="categoryTags && categoryTags.length > 0"
+          title="Popularne tagi"
+          :default-open="false"
+        >
+          <BlogTagList :tags="categoryTags" />
+        </BlogSidebarSection>
       </template>
-    </AppFooter>
-  </div>
+    </BlogContentWrapper>
+  </BlogLayout>
 </template>
 
 <script setup lang="ts">
-import { IconChevronRight } from '@tabler/icons-vue'
-import { slugify, unslugify } from '~/utils/slug'
+import { unslugify } from '~/utils/slug'
 
 const route = useRoute()
-const isMobileMenuOpen = ref(false)
-const openSection = ref('count')
 
 const categorySlug = computed(() => route.params.slug as string)
 const categoryName = computed(() => unslugify(categorySlug.value))
@@ -361,6 +121,14 @@ const { data: categoryPosts } = await useAsyncData(`category-${categorySlug.valu
 const { data: allPosts } = await useAsyncData('all-posts', () => queryContent('/blog').find())
 
 const categoryPostCount = computed(() => categoryPosts.value?.length || 0)
+
+// Statystyki
+const statsData = computed(() => [
+  {
+    value: categoryPostCount.value,
+    label: categoryPostCount.value === 1 ? 'artykuł' : 'artykuły',
+  },
+])
 
 // Inne kategorie (sidebar)
 const otherCategories = computed(() => {
@@ -402,22 +170,11 @@ const categoryTags = computed(() => {
 })
 
 // Funkcje pomocnicze
-function toggleSection(section: string) {
-  openSection.value = openSection.value === section ? '' : section
-}
-
 function formatDate(date: string) {
   return new Date(date).toLocaleDateString('pl-PL', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
-  })
-}
-
-function formatDateShort(date: string) {
-  return new Date(date).toLocaleDateString('pl-PL', {
-    day: 'numeric',
-    month: 'short',
   })
 }
 
@@ -442,44 +199,16 @@ const breadcrumbItems = computed(() => [
 @use '@/assets/styles/_variables.scss' as *;
 @use '@/assets/styles/_mixins.scss' as *;
 
-.blog-category-page {
-  background: $cream-01;
-  min-height: 100vh;
-  padding-top: 5rem;
-
-  @include mobile {
-    padding-top: 4rem;
-  }
-}
-
-.article-layout {
-  display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 4rem;
-
-  @include tablet {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-}
-
-// Main Category Content
-.category-content {
-  background: $white;
-  padding: 3rem;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-
-  @include mobile {
-    padding: 1.5rem;
-  }
-}
-
 .category-header {
   text-align: center;
   margin-bottom: 3rem;
   padding-bottom: 2rem;
   border-bottom: 1px solid $light-01;
+
+  @include mobile {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+  }
 }
 
 .category-title {
@@ -490,11 +219,20 @@ const breadcrumbItems = computed(() => [
 
   @include mobile {
     font-size: 2rem;
+    margin: 1rem 0 0.75rem;
+  }
+
+  @include small-mobile {
+    font-size: 1.75rem;
   }
 }
 
 .category-description {
   color: $dark-02;
+
+  @include small-mobile {
+    font-size: 0.95rem;
+  }
 }
 
 .posts-grid {
@@ -505,6 +243,10 @@ const breadcrumbItems = computed(() => [
   @include mobile {
     gap: 1.5rem;
   }
+
+  @include small-mobile {
+    gap: 1.25rem;
+  }
 }
 
 .empty-state {
@@ -514,206 +256,13 @@ const breadcrumbItems = computed(() => [
   p {
     margin-bottom: 2rem;
   }
-}
 
-// Floating Sidebar
-.floating-sidebar {
-  @include tablet {
-    display: none;
-  }
-}
-
-.sidebar-sticky {
-  position: sticky;
-  top: 6rem;
-  align-self: flex-start;
-}
-
-.sidebar-section {
-  background: $white;
-  border-radius: 8px;
-  margin-bottom: 1rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  overflow: hidden;
-  transition: all 0.3s ease;
-}
-
-.sidebar-title {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: $dark-01;
-  padding: 1.25rem 1.5rem;
-  background: none;
-  border: none;
-  cursor: pointer;
-  text-align: left;
-  transition: background-color 0.2s;
-
-  &:hover {
-    background-color: #f8f9fa;
+  @include mobile {
+    padding: 3rem 1.5rem;
   }
 
-  .sidebar-icon {
-    flex-shrink: 0;
-    transition: transform 0.3s ease;
-    color: $dark-02;
+  @include small-mobile {
+    padding: 2rem 1rem;
   }
-}
-
-.sidebar-section.is-open .sidebar-title .sidebar-icon {
-  transform: rotate(90deg);
-}
-
-.sidebar-content {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease;
-  padding: 0 1.5rem;
-}
-
-.sidebar-section.is-open .sidebar-content {
-  max-height: 1000px;
-  padding: 0 1.5rem 1.5rem;
-}
-
-// Category Stats
-.category-stats {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.stat-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 1rem;
-  background: rgba($green-01, 0.05);
-  border-radius: 8px;
-}
-
-.stat-number {
-  font-size: 2.5rem;
-  font-weight: $font-weight-extrabold;
-  color: $green-01;
-  line-height: 1;
-}
-
-.stat-label {
-  font-size: 0.9rem;
-  color: $dark-02;
-  margin-top: 0.5rem;
-}
-
-// Sidebar Categories
-.sidebar-categories {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-
-  li {
-    margin-bottom: 0.75rem;
-
-    &:last-child {
-      margin-bottom: 0;
-    }
-
-    a {
-      color: #666;
-      text-decoration: none;
-      font-size: 0.95rem;
-      line-height: 1.5;
-      transition: color 0.2s;
-      display: block;
-
-      &:hover {
-        color: $green-01;
-      }
-
-      span {
-        color: #999;
-        font-size: 0.85rem;
-      }
-    }
-  }
-}
-
-// Sidebar Articles
-.sidebar-articles {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-
-  li {
-    margin-bottom: 1rem;
-
-    &:last-child {
-      margin-bottom: 0;
-    }
-
-    a {
-      display: flex;
-      gap: 1rem;
-      text-decoration: none;
-      transition: opacity 0.2s;
-
-      &:hover {
-        opacity: 0.7;
-      }
-    }
-  }
-}
-
-.sidebar-article-thumb {
-  width: 80px;
-  height: 50px;
-  flex-shrink: 0;
-  border-radius: 4px;
-  overflow: hidden;
-  background: $light-01;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-}
-
-.sidebar-article-info {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.sidebar-article-title {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: $dark-01;
-  line-height: 1.3;
-}
-
-.sidebar-article-date {
-  font-size: 0.8rem;
-  color: $dark-02;
-}
-
-// Sidebar Tags
-.sidebar-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-// Footer Links
-.footer-links {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
 }
 </style>
