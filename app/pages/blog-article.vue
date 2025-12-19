@@ -689,7 +689,7 @@
                   class="sidebar-title"
                   @click="toggleSection('on-this-page')"
                 >
-                  <span>On This Page</span>
+                  <span>Na tej stronie</span>
                   <IconChevronRight class="sidebar-icon" />
                 </button>
                 <div class="sidebar-content">
@@ -712,7 +712,7 @@
                   class="sidebar-title"
                   @click="toggleSection('related')"
                 >
-                  <span>Related Articles</span>
+                  <span>Powiązane artykuły</span>
                   <IconChevronRight class="sidebar-icon" />
                 </button>
                 <div class="sidebar-content">
@@ -772,7 +772,7 @@
                   class="sidebar-title"
                   @click="toggleSection('categories')"
                 >
-                  <span>Categories</span>
+                  <span>Kategorie</span>
                   <IconChevronRight class="sidebar-icon" />
                 </button>
                 <div class="sidebar-content">
@@ -795,7 +795,7 @@
                   class="sidebar-title"
                   @click="toggleSection('tags')"
                 >
-                  <span>Popular Tags</span>
+                  <span>Popularne tagi</span>
                   <IconChevronRight class="sidebar-icon" />
                 </button>
                 <div class="sidebar-content">
