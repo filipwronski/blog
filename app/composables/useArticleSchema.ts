@@ -30,7 +30,7 @@ export function useArticleSchema(input: ArticleSchemaInput) {
       'name': 'FW Blog',
       'logo': {
         '@type': 'ImageObject',
-        'url': `${baseUrl}/logo.svg`,
+        'url': `${baseUrl}/icon.svg`,
       },
     },
     'mainEntityOfPage': {

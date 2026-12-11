@@ -75,7 +75,7 @@ onUnmounted(() => {
   background: $cream-01;
   z-index: $z-index-menu;
   overflow-y: auto;
-  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
 
   @include desktop {
     display: none;

@@ -109,16 +109,19 @@
   justify-content: center;
   align-items: center;
   cursor: pointer;
-  transition: $transition-default;
+  transition: transform var(--dur-slow) var(--ease-spring), background var(--dur-fast), border-color var(--dur-fast), opacity var(--dur-fast);
   text-decoration: none;
   border: none;
   font-size: inherit;
+
+  &:hover:not(:disabled) { transform: scale(var(--scale-hover)); }
+  &:active:not(:disabled) { transform: scale(var(--scale-press)); transition-duration: var(--dur-fast); }
 }
 
 @mixin button-full {
   @include button-base;
   background: $green-01;
-  color: $white;
+  color: $on-accent;
   gap: $gap-button-icon;
 
   &:hover:not(:disabled) {
@@ -139,10 +142,11 @@
   @include button-base;
   background: transparent;
   color: $dark-01;
-  border: 1px solid $green-02;
+  border: 1px solid var(--border-strong);
 
   &:hover:not(:disabled) {
-    background: rgba($green-02, 0.1);
+    border-color: $dark-01;
+    background: transparent;
   }
 
   &:disabled {

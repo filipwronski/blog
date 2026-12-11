@@ -1,4 +1,4 @@
-import { serverQueryContent } from '#content/server'
+import { queryCollection } from '@nuxt/content/server'
 import { slugify } from '~/utils/slug'
 
 export default defineEventHandler(async (event) => {
@@ -6,7 +6,7 @@ export default defineEventHandler(async (event) => {
   const baseUrl = config.public.siteUrl
 
   // Fetch all blog posts
-  const posts = await serverQueryContent(event, '/blog').find()
+  const posts = await queryCollection(event, 'content').where('path', 'LIKE', '/blog/%').all()
 
   // Extract unique categories and tags
   const categories = new Set<string>()
@@ -39,7 +39,7 @@ export default defineEventHandler(async (event) => {
     },
     // Blog posts
     ...posts.map(post => ({
-      loc: `${baseUrl}${post._path}`,
+      loc: `${baseUrl}${post.path}`,
       lastmod: post.date || new Date().toISOString(),
       changefreq: 'monthly',
       priority: '0.8',

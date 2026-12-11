@@ -1,5 +1,5 @@
 // ============================================================================
-// Blog-specific styles - Apple-inspired minimal design
+// Blog-specific styles - minimal dark design (design-system/)
 // ============================================================================
 
 @use './variables' as *;
@@ -7,14 +7,12 @@
 
 // Content Card overrides for blog
 .content-card {
-  // More subtle, Apple-like shadow
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-  border: 1px solid rgba($dark-01, 0.08);
+  box-shadow: none;
+  border: 1px solid var(--border);
 
   &--clickable:hover {
     opacity: 1;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-4px);
   }
 
   &__content {
@@ -59,7 +57,7 @@
     margin-bottom: 0.75em;
     font-weight: $font-weight-semibold;
     line-height: 1.2;
-    letter-spacing: -0.015em;
+    letter-spacing: var(--ls-h3);
   }
 
   h1:first-child,
@@ -76,11 +74,12 @@
   // Apple-like link styling
   a {
     color: $green-01;
-    text-decoration: none;
-    transition: opacity 0.2s ease;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color var(--dur-fast);
 
     &:hover {
-      opacity: 0.7;
+      color: $green-02;
     }
   }
 
@@ -99,20 +98,20 @@
   blockquote {
     margin: 2em 0;
     padding-left: 1.5em;
-    border-left: 3px solid $light-01;
+    border-left: 2px solid $green-01;
     font-style: normal;
-    color: $dark-02;
+    color: $dark-01;
   }
 
   // Clean code blocks
   code {
-    font-family: 'SF Mono', 'Menlo', 'Monaco', 'Courier New', monospace;
+    font-family: $font-mono;
     font-size: 0.9em;
   }
 
   pre {
     margin: 2em 0;
-    border-radius: 0.75rem;
+    border-radius: var(--r-md);
     overflow: hidden;
   }
 
@@ -120,7 +119,7 @@
   img {
     max-width: 100%;
     height: auto;
-    border-radius: 0.75rem;
+    border-radius: var(--r-md);
     margin: 2em 0;
   }
 
@@ -135,7 +134,7 @@
 // Apple-inspired page transitions
 .page-enter-active,
 .page-leave-active {
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity var(--dur-base) ease, transform var(--dur-slow) var(--ease-spring);
 }
 
 .page-enter-from {
@@ -150,9 +149,9 @@
 
 // Apple-like focus states
 *:focus-visible {
-  outline: 2px solid $green-01;
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: var(--r-sm);
 }
 
 // Smooth scrolling
@@ -162,6 +161,6 @@ html {
 
 // Selection color
 ::selection {
-  background-color: rgba($green-01, 0.2);
+  background-color: rgba($green-01, 0.3);
   color: $dark-01;
 }

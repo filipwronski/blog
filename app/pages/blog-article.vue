@@ -969,8 +969,9 @@ const toggleSection = (section: string) => {
 }
 
 useHead({
-  title: '18 Best Blog Designs You Need To See In 2025 - FW Blog',
+  title: '18 Best Blog Designs You Need To See In 2025',
   meta: [
+    { name: 'robots', content: 'noindex, nofollow' },
     { name: 'description', content: 'Discover the 18 best blog designs of 2025. From minimalist to bold, these trends will inspire your next website refresh.' },
   ],
 })
@@ -1006,7 +1007,7 @@ useHead({
   background: $white;
   padding: 3rem;
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: none;
 
   @include mobile {
     padding: 1.5rem;
@@ -1033,7 +1034,7 @@ useHead({
   flex-wrap: wrap;
   gap: 0.5rem;
   font-size: 0.95rem;
-  color: #666;
+  color: $dark-02;
   margin-bottom: 2rem;
   padding-bottom: 2rem;
   border-bottom: 1px solid $light-01;
@@ -1043,7 +1044,7 @@ useHead({
   }
 
   .meta-separator {
-    color: #999;
+    color: $text-faint;
   }
 }
 
@@ -1062,7 +1063,7 @@ useHead({
 .article-intro {
   font-size: 1.25rem;
   line-height: 1.8;
-  color: #333;
+  color: $dark-01;
   margin-bottom: 3rem;
 
   p {
@@ -1076,7 +1077,7 @@ useHead({
 
 // Table of Contents
 .table-of-contents {
-  background: #f8f9fa;
+  background: $surface-2;
   padding: 2rem;
   border-radius: 8px;
   margin: 3rem 0;
@@ -1146,7 +1147,7 @@ useHead({
   p {
     font-size: 1.125rem;
     line-height: 1.8;
-    color: #333;
+    color: $dark-01;
     margin-bottom: 1.5rem;
 
     @include mobile {
@@ -1177,7 +1178,7 @@ useHead({
       flex: 1;
       font-size: 1.125rem;
       line-height: 1.7;
-      color: #333;
+      color: $dark-01;
 
       strong {
         color: $dark-01;
@@ -1226,7 +1227,7 @@ useHead({
   .image-caption {
     text-align: center;
     font-size: 0.95rem;
-    color: #666;
+    color: $dark-02;
     font-style: italic;
     margin-top: 1rem;
     padding: 0 3rem;
@@ -1239,20 +1240,20 @@ useHead({
 
 // Quote
 .article-quote {
-  background: #f8f9fa;
+  background: $surface-2;
   border-left: 4px solid $green-01;
   padding: 2rem 2rem 2rem 2.5rem;
   margin: 3rem 0;
   font-size: 1.3rem;
   line-height: 1.7;
   font-style: italic;
-  color: #333;
+  color: $dark-01;
 
   cite {
     display: block;
     margin-top: 1rem;
     font-size: 1rem;
-    color: #666;
+    color: $dark-02;
     font-style: normal;
   }
 
@@ -1281,7 +1282,7 @@ useHead({
     width: 48px;
     height: 48px;
     background: $green-01;
-    color: $white;
+    color: $on-accent;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -1311,7 +1312,7 @@ useHead({
   p {
     font-size: 1.125rem;
     line-height: 1.7;
-    color: #333;
+    color: $dark-01;
   }
 }
 
@@ -1393,7 +1394,7 @@ useHead({
   background: $white;
   border-radius: 8px;
   margin-bottom: 1rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: none;
   overflow: hidden;
   transition: all 0.3s ease;
 }
@@ -1414,7 +1415,7 @@ useHead({
   transition: background-color 0.2s;
 
   &:hover {
-    background-color: #f8f9fa;
+    background-color: $surface-2;
   }
 
   .sidebar-icon {
@@ -1453,7 +1454,7 @@ useHead({
     }
 
     a {
-      color: #666;
+      color: $dark-02;
       text-decoration: none;
       font-size: 0.95rem;
       line-height: 1.5;
@@ -1526,7 +1527,7 @@ useHead({
 }
 
 .sidebar-article-date {
-  color: #999;
+  color: $text-faint;
   font-size: 0.8rem;
 }
 
@@ -1546,7 +1547,7 @@ useHead({
       display: flex;
       justify-content: space-between;
       align-items: center;
-      color: #666;
+      color: $dark-02;
       text-decoration: none;
       font-size: 0.95rem;
       padding: 0.5rem 0;
@@ -1557,7 +1558,7 @@ useHead({
       }
 
       span {
-        color: #999;
+        color: $text-faint;
         font-size: 0.85rem;
       }
     }

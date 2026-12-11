@@ -1172,9 +1172,10 @@
 const isMobileMenuOpen = ref(false)
 
 useHead({
-  title: 'Component Test Page - Cutmakers Design System',
+  title: 'Component Test Page',
   meta: [
-    { name: 'description', content: 'Complete showcase of all Cutmakers component library elements' },
+    { name: 'robots', content: 'noindex, nofollow' },
+    { name: 'description', content: 'Complete showcase of the component library elements' },
   ],
 })
 

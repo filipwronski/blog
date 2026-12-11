@@ -43,7 +43,7 @@ defineProps<Props>()
     }
 
     a {
-      color: #666;
+      color: $dark-02;
       text-decoration: none;
       font-size: 0.95rem;
       line-height: 1.5;
@@ -58,7 +58,7 @@ defineProps<Props>()
       }
 
       span {
-        color: #999;
+        color: $text-faint;
         font-size: 0.85rem;
       }
 

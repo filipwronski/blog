@@ -1,0 +1,118 @@
+/* =========================================================================
+   fw-blog design system — tokens.css
+   Inspirowane stylem motion.dev. [M] = zmierzone na motion.dev przez
+   getComputedStyle, [Z] = założenie (nie da się zmierzyć / własna decyzja).
+   ========================================================================= */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Kolor: powierzchnie ---------------------------------------------- */
+  --bg: #080808;                          /* [M] rgb(8,8,8) tło strony */
+  --surface-1: #141214;                   /* [M] rgb(20,18,20) karty, panele */
+  --surface-2: #1d1b1d;                   /* [Z] podniesiona powierzchnia, hover karty */
+  --surface-code: #0d0c0d;                /* [Z] blok kodu */
+  --border: rgb(237 235 229 / 0.16);      /* [M] ~ srgb(.927 .922 .899 / .16) */
+  --border-strong: rgb(237 235 229 / 0.32); /* [Z] */
+
+  /* ---- Kolor: tekst ----------------------------------------------------- */
+  --text: oklch(0.94 0.008 96);           /* [M] nagłówki, UI */
+  --text-body: rgb(237 237 236);          /* [M] body */
+  --text-muted: oklch(0.69 0.012 148);    /* [M] akapity pomocnicze, stopka */
+  --text-faint: #8a8987;                  /* [Z] motion: #636260 (~3.3:1, nie spełnia AA) → ~5.7:1 */
+
+  /* ---- Kolor: akcent ---------------------------------------------------- */
+  /* Motion używa żółtego oklch(.88 .18 96). Własny akcent: żółto-limonkowy,
+     lekko przesunięty w hue, żeby system był odrębny. [Z] */
+  --accent: oklch(0.89 0.19 118);
+  --accent-hover: oklch(0.93 0.19 118);
+  --on-accent: #080808;                   /* [M] tekst na akcencie to rgb(8,8,8) */
+  --success: oklch(0.76 0.15 155);        /* [M] zielony z motion.dev */
+  --focus-ring: var(--accent);
+
+  /* ---- Typografia ------------------------------------------------------- */
+  /* Motion: TASA Orbiter + Geist Mono. Własny wybór: Geist + Geist Mono. [Z] */
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; /* [M] */
+
+  /* Skala [M]: h1/h2 40/44 -1.4px, h3 30/33 -0.9px, mono chip 11px +0.1em */
+  --fs-display: clamp(2.5rem, 1.6rem + 3.4vw, 4rem);  /* [Z] hero bloga */
+  --fs-h1: 2.5rem;       /* [M] 40px */
+  --fs-h2: 2.5rem;       /* [M] 40px, lh 1.1 */
+  --fs-h3: 1.875rem;     /* [M] 30px */
+  --fs-h4: 1.25rem;      /* [Z] */
+  --fs-body: 1rem;       /* [M] */
+  --fs-lead: 1.125rem;   /* [Z] */
+  --fs-small: 0.8125rem; /* [M] 13px (code, footer) */
+  --fs-mono-chip: 0.6875rem; /* [M] 11px, tracking .1em, uppercase */
+
+  --lh-tight: 1.08;      /* [M] 43.2/40 */
+  --lh-snug: 1.1;        /* [M] 44/40 */
+  --lh-body: 1.65;       /* [Z] dla artykułów */
+  --ls-h1: -0.035em;     /* [M] -1.4px / 40px */
+  --ls-h3: -0.03em;      /* [M] -0.9px / 30px */
+  --ls-mono-chip: 0.1em; /* [M] 1.1px / 11px */
+  --ls-code: -0.03em;    /* [M] -0.39px / 13px */
+
+  /* ---- Odstępy (skala 4px) [Z], wartości przycisku z [M]: 8/10, 12 ------- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+  --sp-10: 8rem;
+
+  --container: 72rem;    /* [Z] */
+  --measure: 42rem;      /* [Z] szerokość kolumny artykułu (~68 znaków) */
+
+  /* ---- Promienie: motion jest prawie ostre [M]: 3,4,6px, 50% ------------ */
+  --r-xs: 3px;           /* [M] */
+  --r-sm: 4px;           /* [M] */
+  --r-md: 6px;           /* [M] */
+  --r-lg: 12px;          /* [M] dymki / panele */
+  --r-full: 9999px;      /* [M] 50% */
+
+  /* ---- Cienie: motion praktycznie ich nie używa [M] (box-shadow: none).
+     Głębia = obramowanie + różnica powierzchni. Poniżej tylko poświata. [Z] */
+  --shadow-none: none;
+  --shadow-glow: 0 0 0 1px var(--border-strong), 0 8px 32px rgb(0 0 0 / 0.5);
+
+  /* ---- Ruch ------------------------------------------------------------- */
+  /* Zmierzone: tylko opacity .15s ease na przyciskach [M]. Sprężyny motion
+     są liczone w JS (nie do odczytu z CSS) — parametry poniżej to [Z].
+     CSS linear() to ręczna aproksymacja lekko niedotłumionej sprężyny. */
+  --dur-fast: 150ms;     /* [M] */
+  --dur-base: 240ms;     /* [Z] */
+  --dur-slow: 480ms;     /* [Z] */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* [Z] */
+  --ease-spring: linear(0, 0.35 8%, 0.78 16%, 1.04 26%, 1.07 32%, 1.02 44%, 0.99 56%, 1 70%, 1);
+  --spring-stiffness: 400;  /* [Z] do użycia w JS (motion, WAAPI) */
+  --spring-damping: 28;     /* [Z] */
+  --spring-mass: 1;         /* [Z] */
+
+  --scale-hover: 1.04;      /* zakres reguły: 1.02–1.1 */
+  --scale-hover-icon: 1.1;
+  --scale-press: 0.97;
+
+  /* ---- Warstwy ---------------------------------------------------------- */
+  --z-nav: 50;
+  --z-cta: 40;
+  --z-toast: 60;
+}
+
+/* Preferencja użytkownika: bez ruchu */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0.01ms;
+    --dur-base: 0.01ms;
+    --dur-slow: 0.01ms;
+    --ease-spring: linear;
+    --scale-hover: 1;
+    --scale-hover-icon: 1;
+    --scale-press: 1;
+  }
+}

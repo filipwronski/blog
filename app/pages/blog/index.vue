@@ -28,10 +28,10 @@
       >
         <ContentCard
           v-for="post in posts"
-          :key="post._path"
+          :key="post.path"
           :title="post.title || ''"
           :description="post.description || ''"
-          :to="post._path || ''"
+          :to="post.path || ''"
           :date="post.date ? formatDate(post.date) : ''"
           :tags="post.tags"
           :image-src="post.image"
@@ -92,7 +92,7 @@
 <script setup lang="ts">
 // Pobieranie wszystkich postów
 const { data: posts } = await useAsyncData('all-posts', () =>
-  queryContent('/blog').sort({ date: -1 }).find(),
+  queryCollection('content').where('path', 'LIKE', '/blog/%').order('date', 'DESC').all(),
 )
 
 const totalPostCount = computed(() => posts.value?.length || 0)
@@ -151,14 +151,14 @@ function formatDate(date: string) {
 
 // SEO
 useSEO({
-  title: 'Blog - Wszystkie wpisy',
-  description: 'Pełna lista wszystkich artykułów blogowych o programowaniu, designie i wydajności.',
+  title: 'Blog o programowaniu z AI, designie i wydajności',
+  description: 'Wszystkie artykuły: programowanie z AI, Nuxt i Vue, design interfejsów oraz wydajność i Core Web Vitals, z działającymi przykładami kodu.',
   type: 'website',
 })
 
 // Breadcrumbs
 const breadcrumbItems = [
-  { label: 'Home', path: '/' },
+  { label: 'Strona główna', path: '/' },
   { label: 'Blog' },
 ]
 </script>

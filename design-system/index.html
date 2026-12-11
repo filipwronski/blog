@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fw-blog — design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text-body);font:400 var(--fs-body)/var(--lh-body) var(--font-sans);-webkit-font-smoothing:antialiased;padding-bottom:7rem}
+a{color:inherit}
+h1,h2,h3{color:var(--text);font-weight:700;text-wrap:balance}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 var(--sp-5)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Fokus — widoczny zawsze dla klawiatury */
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px;border-radius:var(--r-sm)}
+.skip{position:absolute;left:var(--sp-4);top:-4rem;background:var(--accent);color:var(--on-accent);padding:var(--sp-2) var(--sp-4);z-index:100;transition:top var(--dur-fast)}
+.skip:focus{top:var(--sp-4)}
+
+/* Mikro-interakcja: hover 1.04, press 0.97, sprężyna */
+.pressable{transition:transform var(--dur-slow) var(--ease-spring),opacity var(--dur-fast),background var(--dur-fast),border-color var(--dur-fast)}
+.pressable:hover{transform:scale(var(--scale-hover))}
+.pressable:active{transform:scale(var(--scale-press));transition-duration:var(--dur-fast)}
+
+/* Mono chip / etykiety */
+.mono{font:400 var(--fs-mono-chip)/1 var(--font-mono);letter-spacing:var(--ls-mono-chip);text-transform:uppercase}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:var(--z-nav);background:rgb(8 8 8 / .8);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:3.5rem}
+.nav .logo{font-weight:700;color:var(--text);text-decoration:none;letter-spacing:-.02em}
+.nav ul{display:flex;gap:var(--sp-6);list-style:none;padding:0}
+.nav ul a{text-decoration:none;color:var(--text-muted);padding:var(--sp-2) 0;border-bottom:1px solid transparent;transition:color var(--dur-fast),border-color var(--dur-fast)}
+.nav ul a:hover,.nav ul a[aria-current=page]{color:var(--text);border-color:var(--accent)}
+.nav .menu-btn{display:none}
+@media(max-width:640px){.nav ul{display:none}.nav ul.open{display:flex;position:absolute;top:3.5rem;left:0;right:0;flex-direction:column;background:var(--bg);padding:var(--sp-5);border-bottom:1px solid var(--border)}.nav .menu-btn{display:inline-flex}}
+
+/* BUTTON */
+.btn{display:inline-flex;align-items:center;gap:var(--sp-2);font:500 var(--fs-body)/1 var(--font-sans);padding:var(--sp-3);padding-inline:var(--sp-4);border:1px solid transparent;border-radius:var(--r-sm);cursor:pointer;text-decoration:none}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--border-strong)}
+.btn-ghost:hover{border-color:var(--text)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+
+/* HERO */
+.hero{text-align:center;padding:var(--sp-10) 0 var(--sp-9);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgb(237 235 229 / .22) 1px,transparent 0) 0 0/10px 10px;mask-image:radial-gradient(ellipse 50% 60% at 50% 40%,#000,transparent 70%);-webkit-mask-image:radial-gradient(ellipse 50% 60% at 50% 40%,#000,transparent 70%);pointer-events:none}
+.hero>*{position:relative}
+.hero h1{font-size:var(--fs-display);line-height:var(--lh-tight);letter-spacing:var(--ls-h1);max-width:16ch;margin:var(--sp-5) auto}
+.hero p.lead{color:var(--text-muted);font-size:var(--fs-lead);max-width:38ch;margin:0 auto var(--sp-6)}
+.hero .row{display:flex;gap:var(--sp-3);justify-content:center;flex-wrap:wrap;align-items:center}
+.cmd{display:inline-flex;align-items:center;gap:var(--sp-3);background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4);font:400 var(--fs-small)/1 var(--font-mono);letter-spacing:var(--ls-code);color:var(--text)}
+.cmd .copy{background:none;border:0;color:var(--text-muted);cursor:pointer;padding:var(--sp-2);border-radius:var(--r-sm);font:inherit}
+.cmd .copy:hover{color:var(--text)}
+
+/* TAG */
+.tag{display:inline-block;font:400 var(--fs-mono-chip)/1 var(--font-mono);letter-spacing:var(--ls-mono-chip);text-transform:uppercase;color:var(--text-muted);border:1px solid var(--border);border-radius:var(--r-xs);padding:var(--sp-2) var(--sp-3);text-decoration:none;background:none;cursor:pointer}
+.tag:hover{color:var(--text);border-color:var(--border-strong)}
+.tag[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+
+/* SEKCJE */
+section.block{padding:var(--sp-8) 0;border-top:1px solid var(--border)}
+section.block>.wrap>h2{font-size:var(--fs-h2);line-height:var(--lh-snug);letter-spacing:var(--ls-h1);margin:var(--sp-3) 0 var(--sp-6)}
+.grid{display:grid;gap:var(--sp-4);grid-template-columns:repeat(auto-fill,minmax(18rem,1fr))}
+
+/* KARTA POSTA */
+.card{display:flex;flex-direction:column;gap:var(--sp-3);background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;text-decoration:none;color:inherit;transition:transform var(--dur-slow) var(--ease-spring),border-color var(--dur-fast),background var(--dur-fast)}
+.card:hover{border-color:var(--border-strong);background:var(--surface-2);transform:translateY(-4px)}
+.card:active{transform:scale(var(--scale-press))}
+.card .thumb{aspect-ratio:16/9;background:radial-gradient(circle at 1px 1px,rgb(237 235 229 / .3) 1px,transparent 0) 0 0/8px 8px,var(--surface-code);border-bottom:1px solid var(--border);transition:background-size var(--dur-slow) var(--ease-spring)}
+.card:hover .thumb{background-size:6px 6px,auto}
+.card .body{padding:0 var(--sp-5) var(--sp-5);display:flex;flex-direction:column;gap:var(--sp-3)}
+.card h3{font-size:var(--fs-h4);letter-spacing:-.02em;line-height:1.25}
+.card p{color:var(--text-muted);font-size:var(--fs-small);line-height:1.5}
+.card .meta{color:var(--text-faint)}
+
+/* KOD */
+.code{background:var(--surface-code);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden}
+.code-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding:var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-4);color:var(--text-muted)}
+.code pre{padding:var(--sp-4);overflow-x:auto;font:400 var(--fs-small)/1.6 var(--font-mono);letter-spacing:var(--ls-code);color:var(--text)}
+.code .k{color:var(--accent)}.code .s{color:var(--success)}.code .c{color:var(--text-faint)}
+.copy-btn{font:inherit;background:none;border:1px solid transparent;color:var(--text-muted);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-sm);cursor:pointer}
+.copy-btn:hover{color:var(--text);border-color:var(--border)}
+.copy-btn.done{color:var(--success)}
+
+/* LIVE DEMO */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4)}
+@media(max-width:800px){.demo{grid-template-columns:1fr}}
+.stage{position:relative;min-height:16rem;background:radial-gradient(circle at 1px 1px,rgb(237 235 229 / .14) 1px,transparent 0) 0 0/12px 12px,var(--surface-1);border:1px solid var(--border);border-radius:var(--r-md);display:grid;place-items:center;overflow:hidden}
+.ball{width:4rem;height:4rem;border-radius:var(--r-full);background:var(--accent);cursor:grab;touch-action:none;will-change:transform}
+.ball:active{cursor:grabbing}
+.controls{display:flex;flex-direction:column;gap:var(--sp-4)}
+.controls .code{flex:1}
+.slider{display:grid;gap:var(--sp-2)}
+.slider label{display:flex;justify-content:space-between;color:var(--text-muted)}
+.slider output{color:var(--text)}
+input[type=range]{width:100%;accent-color:var(--accent);height:1.5rem;background:transparent}
+
+/* ARTYKUŁ */
+.article{max-width:var(--measure);margin:0 auto}
+.article h1{font-size:var(--fs-h1);line-height:var(--lh-tight);letter-spacing:var(--ls-h1);margin:var(--sp-4) 0}
+.article .byline{color:var(--text-faint)}
+.article h3{font-size:var(--fs-h3);letter-spacing:var(--ls-h3);line-height:1.1;margin:var(--sp-7) 0 var(--sp-3)}
+.article p{margin-bottom:var(--sp-4);color:var(--text-body)}
+.article blockquote{border-left:2px solid var(--accent);padding-left:var(--sp-4);color:var(--text);margin:var(--sp-5) 0}
+.article code:not(pre code){font:400 .9em var(--font-mono);background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-xs);padding:.1em .35em}
+.article a{color:var(--accent);text-underline-offset:3px}
+
+/* STICKY CTA */
+.cta{position:fixed;left:50%;bottom:var(--sp-4);transform:translate(-50%,0);width:min(36rem,calc(100% - 2rem));z-index:var(--z-cta);background:var(--surface-1);border:1px solid var(--border-strong);border-radius:var(--r-md);padding:var(--sp-3);display:flex;gap:var(--sp-3);align-items:center;box-shadow:var(--shadow-glow);transition:transform var(--dur-slow) var(--ease-spring),opacity var(--dur-base)}
+.cta[hidden]{display:flex;transform:translate(-50%,150%);opacity:0;pointer-events:none}
+.cta form{display:flex;gap:var(--sp-2);flex:1;min-width:0}
+.cta input{flex:1;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:var(--r-sm);padding:var(--sp-3);font:inherit}
+.cta input::placeholder{color:var(--text-faint)}
+.cta input:focus-visible{border-color:var(--accent);outline-offset:1px}
+.cta .x{background:none;border:0;color:var(--text-muted);cursor:pointer;padding:var(--sp-2);border-radius:var(--r-sm)}
+.cta .msg{color:var(--success);flex:1}
+
+/* STOPKA */
+footer.site{border-top:1px solid var(--border);padding:var(--sp-7) 0;color:var(--text-muted);font-size:var(--fs-small)}
+footer.site .wrap{display:flex;justify-content:space-between;gap:var(--sp-5);flex-wrap:wrap}
+footer.site a{text-decoration:none}footer.site a:hover{color:var(--text)}
+footer.site ul{list-style:none;padding:0;display:flex;gap:var(--sp-5)}
+
+.tokens{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:var(--sp-3)}
+.sw{border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;font:400 var(--fs-small) var(--font-mono)}
+.sw i{display:block;height:3rem}.sw span{display:block;padding:var(--sp-2) var(--sp-3);color:var(--text-muted)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+
+<!-- NAWIGACJA -->
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#">fw<span style="color:var(--accent)">/</span>blog</a>
+    <nav aria-label="Główna">
+      <ul id="menu">
+        <li><a href="#posty" aria-current="page">Posty</a></li>
+        <li><a href="#demo">Demo</a></li>
+        <li><a href="#artykul">Artykuł</a></li>
+        <li><a href="#tokeny">Tokeny</a></li>
+      </ul>
+    </nav>
+    <button class="btn btn-ghost menu-btn pressable" aria-expanded="false" aria-controls="menu" id="menuBtn">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<div class="wrap hero">
+  <span class="tag">AI · kod · eksperymenty</span>
+  <h1>Programowanie z AI, pokazane na żywo.</h1>
+  <p class="lead">Osobisty blog o technologii. Każdy wpis ma działające demo obok kodu.</p>
+  <div class="row">
+    <div class="cmd"><span>npm create fw-blog@latest</span>
+      <button class="copy" data-copy="npm create fw-blog@latest" aria-label="Kopiuj komendę">kopiuj</button></div>
+    <a class="btn btn-primary pressable" href="#posty">Czytaj posty →</a>
+  </div>
+</div>
+
+<!-- KARTY -->
+<section class="block" id="posty"><div class="wrap">
+  <span class="mono" style="color:var(--text-muted)">Najnowsze</span>
+  <h2>Posty</h2>
+  <div style="display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-bottom:var(--sp-5)" role="group" aria-label="Filtr tagów">
+    <button class="tag" aria-pressed="true">wszystkie</button>
+    <button class="tag" aria-pressed="false">claude-code</button>
+    <button class="tag" aria-pressed="false">nuxt</button>
+    <button class="tag" aria-pressed="false">motion</button>
+  </div>
+  <div class="grid">
+    <a class="card" href="#"><div class="thumb" role="img" aria-label="Miniatura: kropkowany wzór"></div><div class="body"><span class="tag" style="align-self:flex-start">claude-code</span><h3>Agent, który pisze testy zanim napisze kod</h3><p>Jak ustawić pętlę red-green z AI i nie stracić kontroli nad diffem.</p><span class="mono meta">11 gru 2026 · 6 min</span></div></a>
+    <a class="card" href="#"><div class="thumb" role="img" aria-label="Miniatura: kropkowany wzór"></div><div class="body"><span class="tag" style="align-self:flex-start">motion</span><h3>Sprężyny zamiast krzywych</h3><p>Dlaczego ruch oparty na fizyce wydaje się „żywy”, z suwakami do zabawy.</p><span class="mono meta">4 gru 2026 · 8 min</span></div></a>
+    <a class="card" href="#"><div class="thumb" role="img" aria-label="Miniatura: kropkowany wzór"></div><div class="body"><span class="tag" style="align-self:flex-start">nuxt</span><h3>Blog na Nuxt Content w jeden wieczór</h3><p>Struktura, routing i SEO bez zbędnych zależności.</p><span class="mono meta">28 lis 2026 · 5 min</span></div></a>
+  </div>
+</div></section>
+
+<!-- LIVE DEMO -->
+<section class="block" id="demo"><div class="wrap">
+  <span class="mono" style="color:var(--text-muted)">Live demo</span>
+  <h2>Kod obok wizualizacji</h2>
+  <div class="demo">
+    <div class="stage" id="stage"><div class="ball" id="ball" tabindex="0" role="slider" aria-label="Kulka: przeciągnij lub użyj strzałek" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"></div></div>
+    <div class="controls">
+      <div class="slider"><label for="stiff" class="mono">stiffness <output id="oStiff">400</output></label><input id="stiff" type="range" min="50" max="1000" value="400"></div>
+      <div class="slider"><label for="damp" class="mono">damping <output id="oDamp">28</output></label><input id="damp" type="range" min="2" max="60" value="28"></div>
+      <div class="code"><div class="code-head mono"><span>spring.ts</span><button class="copy-btn mono" data-copy-target="liveCode">kopiuj</button></div>
+<pre id="liveCode"><span class="k">animate</span>(ball, { x: 120 }, {
+  type: <span class="s">"spring"</span>,
+  stiffness: <span id="cStiff">400</span>,
+  damping: <span id="cDamp">28</span>,
+})</pre></div>
+      <button class="btn btn-ghost pressable" id="replay" style="align-self:flex-start">↻ Odtwórz</button>
+    </div>
+  </div>
+</div></section>
+
+<!-- ARTYKUŁ -->
+<section class="block" id="artykul"><div class="wrap"><article class="article">
+  <span class="tag">motion</span>
+  <h1>Sprężyny zamiast krzywych</h1>
+  <div class="byline mono">11 gru 2026 · 8 min czytania</div>
+  <p style="margin-top:var(--sp-5)">Krzywa Beziera zna czas trwania. Sprężyna zna <code>stiffness</code> i <code>damping</code>, więc przerwany ruch zachowuje pęd. <a href="#">Zobacz demo wyżej</a>.</p>
+  <h3>Dlaczego to działa</h3>
+  <blockquote>Interfejs ma reagować jak przedmiot, nie jak animacja.</blockquote>
+  <p>Przy pressie skalujemy do 0.97, przy hoverze do 1.04. Różnica jest mała, ale ciało ją czuje.</p>
+</article></div></section>
+
+<!-- TOKENY -->
+<section class="block" id="tokeny"><div class="wrap">
+  <span class="mono" style="color:var(--text-muted)">Tokeny</span><h2>Paleta</h2>
+  <div class="tokens" id="sw"></div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <span>© 2026 fw-blog · zbudowane z uwagą na ruch</span>
+  <ul><li><a href="#">RSS</a></li><li><a href="#">GitHub</a></li><li><a href="#">Kontakt</a></li></ul>
+</div></footer>
+
+<!-- STICKY CTA -->
+<aside class="cta" id="cta" aria-label="Newsletter" hidden>
+  <form id="nl" novalidate>
+    <label class="sr-only" for="email">Adres e-mail</label>
+    <input id="email" type="email" placeholder="ty@domena.pl" autocomplete="email" required>
+    <button class="btn btn-primary pressable" type="submit">Zapisz się</button>
+  </form>
+  <button class="x" id="ctaX" aria-label="Zamknij">✕</button>
+</aside>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Menu mobilne
+const mb=document.getElementById('menuBtn'),menu=document.getElementById('menu');
+mb.onclick=()=>{const o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+
+// Kopiowanie (komenda + blok kodu)
+async function copy(text,btn){
+  try{await navigator.clipboard.writeText(text)}catch{}
+  const old=btn.textContent;btn.textContent='skopiowano ✓';btn.classList.add('done');
+  setTimeout(()=>{btn.textContent=old;btn.classList.remove('done')},1600);
+}
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy,b));
+document.querySelectorAll('[data-copy-target]').forEach(b=>b.onclick=()=>copy(document.getElementById(b.dataset.copyTarget).textContent,b));
+
+// Filtr tagów
+document.querySelectorAll('[role=group] .tag').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('[role=group] .tag').forEach(x=>x.setAttribute('aria-pressed',x===t))});
+
+// Demo: prawdziwa symulacja sprężyny (półjawny Euler), przeciąganie + strzałki
+const ball=document.getElementById('ball'),stiff=document.getElementById('stiff'),damp=document.getElementById('damp');
+let x=0,v=0,target=0,raf=null,dragging=false;
+function tick(t0){
+  let last=t0;
+  const step=t=>{
+    const dt=Math.min((t-last)/1000,.032);last=t;
+    if(!dragging){
+      const k=+stiff.value,c=+damp.value;
+      v+=(-k*(x-target)-c*v)*dt;x+=v*dt;
+    }
+    ball.style.transform=`translateX(${x}px)`;
+    ball.setAttribute('aria-valuenow',Math.round(x));
+    if(dragging||Math.abs(v)>.1||Math.abs(x-target)>.1)raf=requestAnimationFrame(step);else{x=target;ball.style.transform=`translateX(${x}px)`;raf=null}
+  };
+  raf=requestAnimationFrame(step);
+}
+const run=()=>{if(reduce){x=target;ball.style.transform=`translateX(${x}px)`;return}if(!raf)tick(performance.now())};
+function sync(){
+  document.getElementById('oStiff').textContent=document.getElementById('cStiff').textContent=stiff.value;
+  document.getElementById('oDamp').textContent=document.getElementById('cDamp').textContent=damp.value;
+}
+stiff.oninput=damp.oninput=sync;
+document.getElementById('replay').onclick=()=>{x=-120;v=0;target=120;ball.style.transform=`translateX(${x}px)`;run();setTimeout(()=>{target=0;run()},900)};
+let sx=0,sx0=0;
+ball.onpointerdown=e=>{dragging=true;sx=e.clientX;sx0=x;ball.setPointerCapture(e.pointerId);v=0;run()};
+ball.onpointermove=e=>{if(dragging)x=sx0+e.clientX-sx};
+ball.onpointerup=()=>{dragging=false;target=0;run()};
+ball.onkeydown=e=>{if(e.key==='ArrowRight'){target=Math.min(100,target+40)}else if(e.key==='ArrowLeft'){target=Math.max(-100,target-40)}else if(e.key==='Home'){target=0}else return;e.preventDefault();run()};
+
+// Sticky CTA: pojawia się po przewinięciu, zamykalny, Esc zamyka
+const cta=document.getElementById('cta');
+let ctaClosed=false;
+addEventListener('scroll',()=>{if(!ctaClosed)cta.hidden=scrollY<500},{passive:true});
+function closeCta(){ctaClosed=true;cta.hidden=true}
+document.getElementById('ctaX').onclick=closeCta;
+cta.addEventListener('keydown',e=>{if(e.key==='Escape')closeCta()});
+document.getElementById('nl').onsubmit=e=>{
+  e.preventDefault();const i=document.getElementById('email');
+  if(!i.checkValidity()){i.setAttribute('aria-invalid','true');i.focus();return}
+  e.target.outerHTML='<p class="msg" role="status">Dzięki! Sprawdź skrzynkę i potwierdź zapis.</p>';
+  setTimeout(closeCta,3000);
+};
+
+// Paleta
+const sw=document.getElementById('sw');
+['--bg','--surface-1','--surface-2','--surface-code','--text','--text-muted','--text-faint','--accent','--success'].forEach(n=>{
+  const d=document.createElement('div');d.className='sw';
+  d.innerHTML=`<i style="background:var(${n})"></i><span>${n}</span>`;sw.appendChild(d)});
+sync();
+</script>
+</body>
+</html>

@@ -34,10 +34,10 @@
       >
         <ContentCard
           v-for="post in categoryPosts"
-          :key="post._path"
+          :key="post.path"
           :title="post.title || ''"
           :description="post.description || ''"
-          :to="post._path || ''"
+          :to="post.path || ''"
           :date="post.date ? formatDate(post.date) : ''"
           :tags="post.tags"
           :image-src="post.image"
@@ -111,14 +111,13 @@ const categoryName = computed(() => unslugify(categorySlug.value))
 
 // Pobieranie postów z kategorii (case-insensitive)
 const { data: categoryPosts } = await useAsyncData(`category-${categorySlug.value}`, () =>
-  queryContent('/blog')
-    .where({ category: { $regex: new RegExp(`^${categoryName.value}$`, 'i') } })
-    .sort({ date: -1 })
-    .find(),
+  (queryCollection('content').where('path', 'LIKE', '/blog/%').order('date', 'DESC').all()).then(posts =>
+    posts.filter(post => post.category?.toLowerCase() === categoryName.value.toLowerCase()),
+  ),
 )
 
 // Wszystkie posty (dla sidebaru)
-const { data: allPosts } = await useAsyncData('all-posts', () => queryContent('/blog').find())
+const { data: allPosts } = await useAsyncData('all-posts', () => queryCollection('content').where('path', 'LIKE', '/blog/%').all())
 
 const categoryPostCount = computed(() => categoryPosts.value?.length || 0)
 
@@ -181,7 +180,7 @@ function formatDate(date: string) {
 // SEO
 watchEffect(() => {
   useSEO({
-    title: `${categoryName.value} - Blog FW`,
+    title: `${categoryName.value}: artykuły i poradniki`,
     description: `Wszystkie artykuły z kategorii ${categoryName.value}. ${categoryPostCount.value} ${categoryPostCount.value === 1 ? 'artykuł' : 'artykuły'}.`,
     type: 'website',
   })
@@ -189,7 +188,7 @@ watchEffect(() => {
 
 // Breadcrumbs
 const breadcrumbItems = computed(() => [
-  { label: 'Home', path: '/' },
+  { label: 'Strona główna', path: '/' },
   { label: 'Blog', path: '/blog' },
   { label: categoryName.value },
 ])

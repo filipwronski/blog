@@ -4,7 +4,7 @@ import { slugify } from '~/utils/slug'
  * Composable do pobierania metadanych bloga (kategorie, tagi, statystyki)
  */
 export function useBlogMetadata() {
-  const { data: allPosts } = useAsyncData('all-blog-posts', () => queryContent('/blog').find())
+  const { data: allPosts } = useAsyncData('all-blog-posts', () => queryCollection('content').where('path', 'LIKE', '/blog/%').all())
 
   // Wszystkie kategorie z licznikami
   const categories = computed(() => {
@@ -43,8 +43,8 @@ export function useBlogMetadata() {
   // Ostatnio dodane posty
   const recentPosts = computed(() => {
     if (!allPosts.value) return []
-    return allPosts.value
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    return [...allPosts.value]
+      .sort((a, b) => new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime())
       .slice(0, 5)
   })
 

@@ -11,8 +11,10 @@
 .header-1 {
   font-family: $font-primary;
   font-weight: $font-weight-regular;
-  font-size: $font-size-header-1;
+  font-family: $font-mono;
+  font-size: var(--fs-mono-chip);
   line-height: 1.5;
+  letter-spacing: var(--ls-mono-chip);
   text-transform: uppercase;
 }
 
@@ -20,7 +22,8 @@
   font-family: $font-serif;
   font-weight: $font-weight-regular;
   font-size: $font-size-title-1;
-  line-height: 1;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-h1);
 
   @include mobile {
     font-size: $font-size-title-1-mobile;
@@ -36,7 +39,8 @@
   font-family: $font-primary;
   font-weight: $font-weight-semibold;
   font-size: $font-size-title-2;
-  line-height: 1.2;
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-h1);
 
   @include mobile {
     font-size: $font-size-title-2-mobile;
@@ -104,9 +108,10 @@
 .breadcrumbs-text {
   font-size: $font-size-breadcrumb;
   font-weight: 500;
+  font-family: $font-mono;
   color: $black;
   text-transform: uppercase;
-  letter-spacing: 0.1rem;
+  letter-spacing: var(--ls-mono-chip);
   opacity: $opacity-secondary-text;
 }
 

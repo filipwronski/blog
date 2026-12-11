@@ -178,7 +178,8 @@ const wrapperComponent = computed(() => {
   background: $white;
   border-radius: $border-radius-image;
   overflow: hidden;
-  transition: $transition-service-card;
+  border: 1px solid var(--border);
+  transition: transform var(--dur-slow) var(--ease-spring), border-color var(--dur-fast), background var(--dur-fast);
   text-decoration: none;
   color: inherit;
 
@@ -186,9 +187,13 @@ const wrapperComponent = computed(() => {
     cursor: pointer;
 
     &:hover {
-      opacity: 0.7;
       transform: translateY(-4px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      border-color: var(--border-strong);
+      background: $surface-2;
+    }
+
+    &:active {
+      transform: scale(var(--scale-press));
     }
   }
 
@@ -218,9 +223,10 @@ const wrapperComponent = computed(() => {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.875rem;
-    color: $dark-02;
-    font-weight: $font-weight-regular;
+    font: 400 var(--fs-mono-chip) / 1 $font-mono;
+    letter-spacing: var(--ls-mono-chip);
+    text-transform: uppercase;
+    color: $text-faint;
   }
 
   &__separator {
@@ -248,13 +254,13 @@ const wrapperComponent = computed(() => {
   &__tag {
     display: inline-block;
     padding: 0.25rem 0.75rem;
-    background: rgba($green-01, 0.1);
-    color: $green-01;
-    font-size: 0.75rem;
-    font-weight: $font-weight-semibold;
-    border-radius: 1rem;
+    border: 1px solid var(--border);
+    color: $dark-02;
+    font: 400 var(--fs-mono-chip) / 1 $font-mono;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--r-xs);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: var(--ls-mono-chip);
   }
 }
 </style>

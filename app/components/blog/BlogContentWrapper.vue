@@ -69,7 +69,7 @@ withDefaults(defineProps<Props>(), {
   background: $white;
   padding: 3rem;
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: none;
 
   @include mobile {
     padding: 1.5rem;

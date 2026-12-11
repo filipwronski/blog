@@ -2,11 +2,11 @@
   <ul class="blog-article-list">
     <li
       v-for="article in articles"
-      :key="article._path || ''"
+      :key="article.path || ''"
     >
       <NuxtLink
-        v-if="article._path"
-        :to="article._path"
+        v-if="article.path"
+        :to="article.path"
       >
         <div
           v-if="article.image"
@@ -33,7 +33,7 @@
 
 <script setup lang="ts">
 interface Article {
-  _path?: string
+  path?: string
   title?: string
   image?: string
   date?: string

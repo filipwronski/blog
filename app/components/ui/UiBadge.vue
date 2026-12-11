@@ -93,27 +93,30 @@ const handleClick = (event: MouseEvent) => {
   align-items: center;
   justify-content: center;
   padding: 0.25rem 0.75rem;
-  border-radius: 1rem;
-  font-weight: $font-weight-semibold;
+  border-radius: var(--r-xs);
+  font-family: $font-mono;
+  font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--ls-mono-chip);
   white-space: nowrap;
   transition: all 0.2s ease;
 
   // Variants
   &--default {
-    background: rgba($dark-01, 0.1);
-    color: $dark-01;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: $dark-02;
   }
 
   &--green {
-    background: rgba($green-01, 0.1);
+    background: transparent;
+    border: 1px solid $green-01;
     color: $green-01;
   }
 
   &--dark {
-    background: $dark-01;
-    color: $white;
+    background: $green-01;
+    color: $on-accent;
   }
 
   // Sizes
@@ -137,8 +140,8 @@ const handleClick = (event: MouseEvent) => {
     cursor: pointer;
 
     &:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      transform: scale(var(--scale-hover));
+      border-color: var(--border-strong);
     }
 
     &:active {

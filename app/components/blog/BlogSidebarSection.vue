@@ -55,7 +55,7 @@ const toggle = () => {
   background: $white;
   border-radius: 8px;
   margin-bottom: 1rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: none;
   overflow: hidden;
   transition: all 0.3s ease;
 }
@@ -76,7 +76,7 @@ const toggle = () => {
   transition: background-color 0.2s;
 
   &:hover {
-    background-color: #f8f9fa;
+    background-color: $surface-2;
   }
 
   .sidebar-icon {

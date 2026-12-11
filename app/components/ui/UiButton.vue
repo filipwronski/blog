@@ -192,7 +192,7 @@ const linkProps = computed(() => {
   // Variants
   &--full {
     background: $green-01;
-    color: $white;
+    color: $on-accent;
     gap: $gap-button-icon;
 
     &:hover:not(.ui-button--disabled) {
@@ -209,10 +209,11 @@ const linkProps = computed(() => {
   &--outline {
     background: transparent;
     color: $dark-01;
-    border: 1px solid $green-02;
+    border: 1px solid var(--border-strong);
 
     &:hover:not(.ui-button--disabled) {
-      background: rgba($green-02, 0.1);
+      border-color: $dark-01;
+      background: transparent;
     }
   }
 

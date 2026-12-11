@@ -34,10 +34,10 @@
       >
         <ContentCard
           v-for="post in tagPosts"
-          :key="post._path"
+          :key="post.path"
           :title="post.title || ''"
           :description="post.description || ''"
-          :to="post._path || ''"
+          :to="post.path || ''"
           :date="post.date ? formatDate(post.date) : ''"
           :tags="post.tags"
           :image-src="post.image"
@@ -111,14 +111,13 @@ const tagName = computed(() => unslugify(tagSlug.value))
 
 // Pobieranie postów z tagiem (case-insensitive search)
 const { data: tagPosts } = await useAsyncData(`tag-${tagSlug.value}`, () =>
-  queryContent('/blog')
-    .where({ tags: { $contains: tagName.value } })
-    .sort({ date: -1 })
-    .find(),
+  (queryCollection('content').where('path', 'LIKE', '/blog/%').order('date', 'DESC').all()).then(posts =>
+    posts.filter(post => post.tags?.some(tag => tag.toLowerCase() === tagName.value.toLowerCase())),
+  ),
 )
 
 // Wszystkie posty (dla sidebaru)
-const { data: allPosts } = await useAsyncData('all-posts', () => queryContent('/blog').find())
+const { data: allPosts } = await useAsyncData('all-posts', () => queryCollection('content').where('path', 'LIKE', '/blog/%').all())
 
 const tagPostCount = computed(() => tagPosts.value?.length || 0)
 
@@ -188,7 +187,7 @@ function formatDate(date: string) {
 // SEO
 watchEffect(() => {
   useSEO({
-    title: `Tag: ${tagName.value} - Blog FW`,
+    title: `Tag ${tagName.value}: wszystkie artykuły`,
     description: `Wszystkie artykuły oznaczone tagiem ${tagName.value}. ${tagPostCount.value} ${tagPostCount.value === 1 ? 'artykuł' : 'artykuły'}.`,
     type: 'website',
   })
@@ -196,7 +195,7 @@ watchEffect(() => {
 
 // Breadcrumbs
 const breadcrumbItems = computed(() => [
-  { label: 'Home', path: '/' },
+  { label: 'Strona główna', path: '/' },
   { label: 'Blog', path: '/blog' },
   { label: `Tag: ${tagName.value}` },
 ])

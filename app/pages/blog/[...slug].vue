@@ -237,7 +237,7 @@ const route = useRoute()
 
 // Fetch current article
 const { data: page } = await useAsyncData('page-' + route.path, () => {
-  return queryContent(route.path).findOne()
+  return queryCollection('content').path(route.path).first()
 })
 
 if (!page.value) {
@@ -248,20 +248,21 @@ if (!page.value) {
 const { data: relatedArticles } = await useAsyncData('related-' + route.path, async () => {
   if (!page.value?.category && !page.value?.tags) return []
 
-  const query = queryContent('/blog')
-    .where({ _path: { $ne: route.path } })
-    .limit(3)
+  const posts = await queryCollection('content').where('path', 'LIKE', '/blog/%')
+    .where('path', '<>', route.path)
+    .all()
 
-  if (page.value.category) {
-    query.where({ category: page.value.category })
-  }
+  const category = page.value.category
+  const tags = page.value.tags || []
 
-  return query.find()
+  return posts
+    .filter(post => (category && post.category === category) || post.tags?.some(tag => tags.includes(tag)))
+    .slice(0, 3)
 })
 
 // Fetch all articles for categories and tags
 const { data: allArticles } = await useAsyncData('all-articles', () => {
-  return queryContent('/blog').find()
+  return queryCollection('content').where('path', 'LIKE', '/blog/%').all()
 })
 
 // Compute categories with counts
@@ -302,7 +303,7 @@ const popularTags = computed(() => {
 // Breadcrumbs
 const breadcrumbItems = computed(() => {
   const items: Array<{ label: string, path?: string }> = [
-    { label: 'Home', path: '/' },
+    { label: 'Strona główna', path: '/' },
     { label: 'Blog', path: '/blog' },
   ]
 
@@ -346,7 +347,7 @@ const baseUrl = config.public.siteUrl
 const canonicalUrl = `${baseUrl}${route.path}`
 
 useSEO({
-  title: page.value?.title ? `${page.value.title} - FW Blog` : 'FW Blog',
+  title: page.value?.title || 'Artykuł',
   description: page.value?.description || '',
   image: page.value?.image,
   type: 'article',
@@ -409,7 +410,7 @@ if (page.value) {
   flex-wrap: wrap;
   gap: 0.5rem;
   font-size: 0.95rem;
-  color: #666;
+  color: $dark-02;
   margin-bottom: 2rem;
   padding-bottom: 2rem;
   border-bottom: 1px solid $light-01;
@@ -419,7 +420,7 @@ if (page.value) {
   }
 
   .meta-separator {
-    color: #999;
+    color: $text-faint;
   }
 
   @include small-mobile {
@@ -446,7 +447,7 @@ if (page.value) {
 .article-intro {
   font-size: 1.25rem;
   line-height: 1.8;
-  color: #333;
+  color: $dark-01;
   margin-bottom: 3rem;
 
   p {
@@ -464,12 +465,12 @@ if (page.value) {
 
 // Table of Contents
 .table-of-contents {
-  background: #f8f9fa;
+  background: $surface-2;
   padding: 2rem;
   border-radius: 8px;
   margin: 3rem 0;
   width: 100%;
-  box-shadow: 0 4px 20px rgba($green-01, 0.15);
+  box-shadow: none;
 
   h2 {
     font-size: 1.5rem;
@@ -603,7 +604,7 @@ if (page.value) {
   :deep(p) {
     font-size: 1.125rem !important;
     line-height: 1.8;
-    color: #333 !important;
+    color: $dark-01 !important;
     margin-bottom: 1.5rem !important;
 
     @include mobile {
@@ -736,7 +737,7 @@ if (page.value) {
     }
 
     a {
-      color: #666;
+      color: $dark-02;
       text-decoration: none;
       font-size: 0.95rem;
       line-height: 1.5;

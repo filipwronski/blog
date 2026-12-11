@@ -102,34 +102,41 @@ const codeClasses = computed(() => {
 }
 
 .typo-code__filename {
-  background: $dark-01;
-  color: $cream-01;
+  background: $white;
+  color: $dark-02;
+  border: 1px solid var(--border);
+  border-bottom: 0;
   padding: 0.5rem 1rem;
-  font-size: 0.875rem;
-  font-family: $font-primary;
-  font-weight: $font-weight-semibold;
+  font-size: var(--fs-mono-chip);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-mono-chip);
+  font-family: $font-mono;
+  font-weight: 400;
   border-top-left-radius: $border-radius-button;
   border-top-right-radius: $border-radius-button;
 }
 
 .typo-code {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: $font-mono;
+  letter-spacing: var(--ls-code);
 
   // Inline code
   &--inline {
-    background: rgba($dark-01, 0.1);
+    background: $white;
+    border: 1px solid var(--border);
     color: $dark-01;
-    padding: 0.125rem 0.375rem;
-    border-radius: 0.25rem;
+    padding: 0.1em 0.35em;
+    border-radius: var(--r-xs);
     font-size: 0.9em;
-    font-weight: $font-weight-semibold;
+    font-weight: 400;
   }
 
   // Block code
   &--block {
     display: block;
-    background: $dark-01;
-    color: $cream-01;
+    background: var(--surface-code);
+    border: 1px solid var(--border);
+    color: $dark-01;
     padding: 1.5rem;
     border-radius: $border-radius-button;
     overflow-x: auto;
@@ -160,16 +167,16 @@ const codeClasses = computed(() => {
   }
 
   &::-webkit-scrollbar-track {
-    background: rgba($cream-01, 0.1);
+    background: rgba($dark-01, 0.1);
     border-radius: 4px;
   }
 
   &::-webkit-scrollbar-thumb {
-    background: rgba($cream-01, 0.3);
+    background: rgba($dark-01, 0.3);
     border-radius: 4px;
 
     &:hover {
-      background: rgba($cream-01, 0.5);
+      background: rgba($dark-01, 0.5);
     }
   }
 }

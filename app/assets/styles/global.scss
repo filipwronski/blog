@@ -18,6 +18,7 @@
 
 // Ensure smooth font loading without layout shift
 html {
+  color-scheme: dark;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -59,11 +60,22 @@ body {
     z-index: 9999;
     padding: 0.5rem 1rem;
     background: $green-01;
-    color: $white;
+    color: $on-accent;
     text-decoration: none;
     border-radius: $border-radius-button;
     clip: auto;
     width: auto;
     height: auto;
+  }
+}
+
+// Preferencja użytkownika: bez ruchu
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

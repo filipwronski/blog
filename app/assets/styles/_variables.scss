@@ -1,21 +1,27 @@
-// Cutmakers Design Tokens
-// Based on styleguide.md
+// Tokeny blogu: mapowane na design system (assets/styles/tokens.css).
+// Nazwy zmiennych zostały z poprzedniej wersji, wartości są semantyczne dla ciemnego motywu:
+// $dark-01 = tekst główny, $dark-02 = tekst pomocniczy, $cream-01 = tło strony,
+// $white = powierzchnia kart, $light-01 = obramowania/wypełnienia, $green-01 = akcent.
 
 // ============================================================================
 // COLORS
 // ============================================================================
 
-// Primary colors
-$dark-01: #333333;
-$dark-02: #666666;
-$green-01: #204420;
-$green-02: #283B27;
-$cream-01: #F7F6F2;
-$cream-01-transparent: rgba(247, 246, 242, 0);
-$light-01: #EAE9E6;
-$purple-01: #F0F0FF;
-$white: #ffffff;
-$black: #000000;
+// Kolory (wartości jak w tokens.css; Sass nie rozumie oklch, więc hex)
+$dark-01: #edebe5;            // --text
+$dark-02: #979d97;            // --text-muted
+$text-faint: #8a8987;         // --text-faint
+$green-01: #d0eb3b;           // --accent
+$green-02: #ddf84d;           // --accent-hover
+$on-accent: #080808;          // --on-accent
+$success: #52cd86;            // --success
+$cream-01: #080808;           // --bg
+$cream-01-transparent: rgba(8, 8, 8, 0);
+$light-01: #2a282a;           // obramowanie/wypełnienie, ~ --border na --bg
+$surface-2: #1d1b1d;          // --surface-2
+$purple-01: #1d1b1d;          // powierzchnia akcentowa
+$white: #141214;              // --surface-1 (karty, panele)
+$black: #edebe5;
 
 // ============================================================================
 // TYPOGRAPHY
@@ -23,13 +29,14 @@ $black: #000000;
 
 // Font Families with proper fallbacks
 // Fallbacks chosen for similar metrics to prevent layout shift
-$font-primary: 'Rethink Sans', 'Arial', 'Helvetica', sans-serif;
-$font-serif: 'Castoro', 'Georgia', 'Times New Roman', serif;
+$font-primary: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+$font-serif: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; // brak szeryfów w nowym systemie
+$font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
 // Font Weights
 $font-weight-regular: 400;
-$font-weight-semibold: 600;
-$font-weight-extrabold: 800;
+$font-weight-semibold: 500;
+$font-weight-extrabold: 700;
 
 // Font Sizes - Desktop
 $font-size-title-1: 5rem;
@@ -117,8 +124,8 @@ $breakpoint-service-arrows: 1600px;
 // BORDER RADIUS
 // ============================================================================
 
-$border-radius-button: 0.5rem;
-$border-radius-image: 0.75rem;
+$border-radius-button: 4px;
+$border-radius-image: 6px;
 $border-radius-swipe-hint: 12px;
 $border-radius-circle: 50%;
 
@@ -126,9 +133,9 @@ $border-radius-circle: 50%;
 // TRANSITIONS
 // ============================================================================
 
-$transition-default: all 0.3s ease;
-$transition-link: all 0.3s;
-$transition-service-card: 0.3s all;
+$transition-default: all 0.15s ease;
+$transition-link: all 0.15s ease;
+$transition-service-card: 0.15s all;
 
 // ============================================================================
 // Z-INDEX HIERARCHY
@@ -187,8 +194,8 @@ $opacity-hover: 0.6;
 // SHADOWS
 // ============================================================================
 
-$shadow-breadcrumbs: 0px -9px 28px -28px rgb(0, 0, 0);
-$shadow-swipe-hint: 0 4px 12px rgba(0, 0, 0, 0.1);
+$shadow-breadcrumbs: none;
+$shadow-swipe-hint: none;
 
 // ============================================================================
 // GRADIENTS

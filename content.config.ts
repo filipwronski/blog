@@ -1,29 +1,27 @@
-import { defineContentConfig, defineCollection } from '@nuxt/content'
+import { defineContentConfig, defineCollection, z } from '@nuxt/content'
 
 export default defineContentConfig({
   collections: {
     content: defineCollection({
       type: 'page',
       source: '**',
+      schema: z.object({
+        date: z.string().optional(),
+        category: z.string().optional(),
+        tags: z.array(z.string()).optional(),
+        author: z.string().optional(),
+        reviewer: z.string().optional(),
+        image: z.string().optional(),
+        readingTime: z.union([z.string(), z.number()]).optional(),
+        cta: z
+          .object({
+            title: z.string().optional(),
+            description: z.string().optional(),
+            button: z.string().optional(),
+            link: z.string().optional(),
+          })
+          .optional(),
+      }),
     }),
-  },
-
-  // Prose configuration for better styling
-  prose: {
-    // Override default components with custom ones
-    p: 'ProseP',
-    h1: 'ProseH1',
-    h2: 'ProseH2',
-    h3: 'ProseH3',
-    ul: 'ProseUl',
-    ol: 'ProseOl',
-    li: 'ProseLi',
-    a: 'ProseA',
-    blockquote: 'ProseBlockquote',
-    code: 'ProseCode',
-    pre: 'ProsePre',
-    em: 'ProseEm',
-    strong: 'ProseStrong',
-    hr: 'ProseHr',
   },
 })

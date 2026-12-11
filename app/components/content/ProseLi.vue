@@ -45,7 +45,7 @@ import { IconCircleCheck } from '@tabler/icons-vue'
     flex: 1;
     font-size: 1rem;
     line-height: 1.7;
-    color: #333;
+    color: $dark-01;
   }
 }
 </style>

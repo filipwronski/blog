@@ -27,18 +27,20 @@ export default defineNuxtConfig({
   },
 
   // Global CSS
-  css: ['@/assets/styles/global.scss'],
+  css: ['@/assets/styles/tokens.css', '@/assets/styles/global.scss'],
 
   // Content module configuration
   content: {
-    highlight: {
-      theme: 'github-dark',
-      preload: ['javascript', 'typescript', 'vue', 'bash'],
-    },
-    markdown: {
-      toc: {
-        depth: 3,
-        searchDepth: 3,
+    build: {
+      markdown: {
+        highlight: {
+          theme: 'github-dark',
+          langs: ['javascript', 'typescript', 'vue', 'bash'],
+        },
+        toc: {
+          depth: 3,
+          searchDepth: 3,
+        },
       },
     },
   },
@@ -68,6 +70,8 @@ export default defineNuxtConfig({
       routes: [
         '/',
         '/blog',
+        '/sitemap.xml',
+        '/robots.txt',
         '/blog/category/design',
         '/blog/category/programming',
         '/blog/category/performance',
@@ -95,8 +99,8 @@ export default defineNuxtConfig({
   // Note: Using Google Fonts, so fontaine will use fallback metrics only
   fontMetrics: {
     fonts: [
-      'Rethink Sans',
-      'Castoro',
+      'Geist',
+      'Geist Mono',
     ],
   },
 
